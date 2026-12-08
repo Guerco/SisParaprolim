@@ -75,7 +75,7 @@ class TipoDeficienciaService
             $busca !== '' && !empty($camposBusca),
             fn($q) => $q->where(function ($q) use ($busca, $camposBusca) {
                 $termo = '%' . addcslashes($busca, '%_\\') . '%';
-                
+
                 foreach ($camposBusca as $indice => $campo) {
                     if ($indice === 0) {
                         $q->where($campo, 'like', $termo);
@@ -156,5 +156,21 @@ class TipoDeficienciaService
             ->withQueryString();
 
         return DeficienciaResumoResource::collection($deficiencias);
+    }
+
+    // =========================================================================
+    // Opções para select
+    // =========================================================================
+
+    public function getOpcoes(): array
+    {
+        return TipoDeficiencia::query()
+            ->orderBy('tipo')
+            ->get(['id', 'tipo', 'descricao'])
+            ->map(fn($t) => [
+                'id' => $t->id,
+                'rotulo' => "{$t->tipo} - {$t->descricao}",
+            ])
+            ->all();
     }
 }

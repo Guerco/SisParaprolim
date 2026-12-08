@@ -19,6 +19,7 @@ Route::apiResource('modalidades', ModalidadeController::class)->except([
     'edit',
 ]);
 
+Route::get('tipos-deficiencias/opcoes', [TipoDeficienciaController::class, 'opcoes']);
 Route::get('tipos-deficiencias/{tipo}/deficiencias', [TipoDeficienciaController::class, 'deficiencias']);
 Route::apiResource('tipos-deficiencias', TipoDeficienciaController::class)->except([
     'create', 
