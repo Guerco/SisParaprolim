@@ -1,0 +1,37 @@
+.cabecalho-pagina {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.cabecalho-pagina .titulo {
+    margin: 0;
+}
+
+.botao-novo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: var(--raio);
+    color: var(--texto-suave);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.botao-novo svg {
+    width: 16px;
+    height: 16px;
+}
+
+.botao-novo:hover,
+.botao-novo:focus-visible {
+    background-color: #e6f7ec;
+    color: #15803d;
+    outline: none;
+}

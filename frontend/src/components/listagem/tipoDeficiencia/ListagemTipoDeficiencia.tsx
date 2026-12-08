@@ -3,6 +3,7 @@ import '../Listagem.css';
 import Busca, { type Direcao } from '../Busca';
 import Tabela from './Tabela';
 import Paginacao from '../Paginacao';
+import CabecalhoPagina from '../../../components/layout/CabecalhoPagina';
 
 import type PaginacaoResposta from '../../../types/PaginacaoResposta';
 import type TipoDeficienciaListagem from '../../../types/entidades/tipoDeficiencia/TipoDeficienciaListagem';
@@ -72,7 +73,11 @@ export default function ListagemTipoDeficiencia(
     }
 
     return <div className="container-listagem">
-        <h2 className="titulo">Listagem de Tipos de Deficiência</h2>
+
+        <CabecalhoPagina
+            titulo="Listagem de Tipos de Deficiência"
+            acao={{ rotulo: 'Novo', para: '/cadastro/tipos-deficiencias' }}
+        />
 
         <div className="painel-listagem">
             <form

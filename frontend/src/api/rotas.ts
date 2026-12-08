@@ -54,5 +54,6 @@ export const rotas = {
     },
     tipoDeficiencia: {
         index: "/tipos-deficiencias",
+        store: "/tipos-deficiencias",
     },
 } as const;

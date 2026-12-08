@@ -19,11 +19,11 @@ export default function Tabela(
             <table className={`tabela${carregando || atletas.length === 0 ? ' tabela--estado' : ''}`}>
                 <thead>
                     <tr>
-                        <th scope="col">Número de Cadastro</th>
+                        <th scope="col">N. de Cadastro</th>
                         <th scope="col">Nome</th>
                         <th scope="col">CPF</th>
-                        <th scope="col">Data de Nascimento</th>
-                        <th scope="col">Data de Vencimento Atestado</th>
+                        <th scope="col">Data Nascimento</th>
+                        <th scope="col">Venc. Atestado</th>
                         <th scope="col">Sexo</th>
                         <th scope="col">Ativo</th>
                     </tr>

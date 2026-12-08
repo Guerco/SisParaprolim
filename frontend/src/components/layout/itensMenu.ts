@@ -13,4 +13,10 @@ export const ITENS_MENU: ItemMenu[] = [
             { descricao: 'CEPs', rota: '/listagem/ceps' },
         ],
     },
+    {
+        descricao: 'Cadastro',
+        subitens: [
+            { descricao: 'Tipo de Deficiência', rota: '/cadastro/tipos-deficiencias' },
+        ],
+    },
 ];
