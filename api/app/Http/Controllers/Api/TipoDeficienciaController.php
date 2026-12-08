@@ -65,6 +65,9 @@ class TipoDeficienciaController extends CrudController
         return $this->service->getDeficienciasById($request, $id);
     }
 
+    /**
+     * Display a listing of the resource's related options for select inputs.
+     */
     public function opcoes()
     {
         return response()->json(

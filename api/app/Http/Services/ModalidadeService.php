@@ -160,4 +160,20 @@ class ModalidadeService
         return AtletaListagemResource::collection($atletas);
         // return AtletaResource::collection($atletas);
     }
+
+    // =========================================================================
+    // Opções para select
+    // =========================================================================
+    
+    public function getOpcoes(): array
+    {
+        return Modalidade::query()
+            ->orderBy('nome')
+            ->get(['id', 'nome'])
+            ->map(fn ($m) => [
+                'id'     => $m->id,
+                'rotulo' => $m->nome,
+            ])
+            ->all();
+    }
 }

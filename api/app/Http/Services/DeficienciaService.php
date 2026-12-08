@@ -180,4 +180,20 @@ class DeficienciaService
 
         return AtletaResource::collection($atletas);
     }
+
+    // =========================================================================
+    // Opções para select
+    // =========================================================================
+    
+    public function getOpcoes(): array
+    {
+        return Deficiencia::query()
+            ->orderBy('cid_10')
+            ->get(['id', 'cid_10', 'descricao_deficiencia'])
+            ->map(fn($d) => [
+                'id' => $d->id,
+                'rotulo' => "{$d->cid_10} - {$d->descricao_deficiencia}",
+            ])
+            ->all();
+    }
 }

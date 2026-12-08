@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Route;
 //     return $request->user();
 // })->middleware('auth:sanctum');
 
+Route::get('modalidades/opcoes', [ModalidadeController::class, 'opcoes']);
 Route::get('modalidades/{modalidade}/atletas', [ModalidadeController::class, 'atletas']);
 Route::apiResource('modalidades', ModalidadeController::class)->except([
     'create', 
@@ -34,6 +35,7 @@ Route::apiResource('ceps', CepController::class)->except([
     'edit',
 ]);
 
+Route::get('deficiencias/opcoes', [DeficienciaController::class, 'opcoes']);
 Route::get('deficiencias/{deficiencia}/atletas', [DeficienciaController::class, 'atletas']);
 Route::apiResource('deficiencias', DeficienciaController::class)->except([
     'create', 
