@@ -42,6 +42,7 @@ export interface ParamsTipoDeficienciaIndex extends ParamsQueryBase {
 export const rotas = {
     modalidade: {
         index: "/modalidades",
+        store: "/modalidades",
     },
     deficiencia: {
         index: "/deficiencias",

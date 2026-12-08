@@ -8,6 +8,7 @@ import type PaginacaoResposta from '../../../types/PaginacaoResposta';
 import type ModalidadeListagem from '../../../types/entidades/modalidade/ModalidadeListagem';
 import { useState } from 'react';
 import type { ParamsModalidadeIndex } from '../../../api/rotas';
+import CabecalhoPagina from '../../layout/CabecalhoPagina';
 
 const PLACEHOLDER_BUSCA = "Buscar por nome";
 const OPCOES_ORDENACAO = [
@@ -71,7 +72,10 @@ export default function ListagemModalidade(
     }
 
     return <div className="container-listagem">
-        <h2 className="titulo">Listagem de Modalidades</h2>
+        <CabecalhoPagina
+            titulo="Listagem de Modalidades"
+            acao={{ rotulo: 'Novo', para: '/cadastro/modalidades' }}
+        />
 
         <div className="painel-listagem">
             <form
