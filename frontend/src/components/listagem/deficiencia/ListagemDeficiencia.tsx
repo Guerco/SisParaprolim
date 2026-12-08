@@ -10,6 +10,7 @@ import type PaginacaoResposta from '../../../types/PaginacaoResposta';
 import type DeficienciaListagem from '../../../types/entidades/deficiencia/DeficienciaListagem';
 import { useState } from 'react';
 import type { ParamsDeficienciaIndex } from '../../../api/rotas';
+import CabecalhoPagina from '../../layout/CabecalhoPagina';
 
 const PLACEHOLDER_BUSCA = "Buscar por CID-10 ou Descrição";
 const OPCOES_ORDENACAO = [
@@ -93,7 +94,10 @@ export default function ListagemDeficiencia(
     }
 
     return <div className="container-listagem">
-        <h2 className="titulo">Listagem de Deficiências</h2>
+        <CabecalhoPagina
+            titulo="Listagem de Deficiências"
+            acao={{ rotulo: 'Novo', para: '/cadastro/deficiencias' }}
+        />
 
         <div className="painel-listagem">
             <form

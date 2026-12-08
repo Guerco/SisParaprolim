@@ -46,6 +46,7 @@ export const rotas = {
     },
     deficiencia: {
         index: "/deficiencias",
+        store: "/deficiencias",
     },
     cep: {
         index: "/ceps",
@@ -57,5 +58,6 @@ export const rotas = {
     tipoDeficiencia: {
         index: "/tipos-deficiencias",
         store: "/tipos-deficiencias",
+        opcoes: "/tipos-deficiencias/opcoes",
     },
 } as const;
