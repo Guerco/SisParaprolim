@@ -52,3 +52,14 @@ export function situacaoVencimento(
 export function formatarBooleano(valor: boolean): string {
     return valor ? "Sim" : "Não";
 }
+
+export function mascararCep(valor: string): string {
+    const numeros = valor.replace(/\D/g, '').slice(0, 8);
+    return numeros.length > 5
+        ? `${numeros.slice(0, 5)}-${numeros.slice(5)}`
+        : numeros;
+}
+
+export function apenasNumeros(valor: string): string {
+    return valor.replace(/\D/g, '');
+}

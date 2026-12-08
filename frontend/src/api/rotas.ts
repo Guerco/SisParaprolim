@@ -49,6 +49,7 @@ export const rotas = {
     },
     cep: {
         index: "/ceps",
+        store: "/ceps",
     },
     atleta: {
         index: "/atletas",

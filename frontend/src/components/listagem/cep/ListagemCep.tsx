@@ -10,6 +10,7 @@ import type PaginacaoResposta from '../../../types/PaginacaoResposta';
 import type CepListagem from '../../../types/entidades/cep/CepListagem';
 import { useState } from 'react';
 import type { ParamsCepIndex } from '../../../api/rotas';
+import CabecalhoPagina from '../../layout/CabecalhoPagina';
 
 const PLACEHOLDER_BUSCA = "Buscar por CEP, Logradouro, Bairro ou Cidade";
 const OPCOES_ORDENACAO = [
@@ -92,7 +93,10 @@ export default function ListagemCep(
     }
 
     return <div className="container-listagem">
-        <h2 className="titulo">Listagem de CEPs</h2>
+        <CabecalhoPagina
+            titulo="Listagem de CEPs"
+            acao={{ rotulo: 'Novo', para: '/cadastro/ceps' }}
+        />
 
         <div className="painel-listagem">
             <form
