@@ -21,9 +21,13 @@ class StoreModalidadeRequest extends FormRequest
      */
     protected function prepareForValidation(): void
     {
-        $this->merge([
-            'nome' => trim($this->nome ?? ''),
-        ]);
+        $dados = [];
+
+        if ($this->has('nome') && $this->nome !== null) {
+            $dados['nome'] = trim($this->nome);
+        }
+
+        $this->merge($dados);
     }
 
     /**
@@ -37,21 +41,22 @@ class StoreModalidadeRequest extends FormRequest
 
         $regras = [
             'nome' => [
-                'required', 
+                'required',
                 'string',
                 'max:200',
                 Rule::unique('modalidades', 'nome')->ignore($id),
-            ] ,
+            ],
         ];
 
         return $regras;
     }
 
-    public function messages() : array {
+    public function messages(): array
+    {
         return [
             'nome.required' => 'O nome não foi informado.',
             'nome.string' => 'O nome deve ser uma string válida.',
-            'nome.max' => 'O nome deve possuir no máximo 200 caracteres.',  
+            'nome.max' => 'O nome deve possuir no máximo 200 caracteres.',
             'nome.unique' => 'O nome informado já está em uso.',
         ];
     }

@@ -23,24 +23,24 @@ class StoreCepRequest extends FormRequest
     {
         $dados = [];
 
-        if ($this->has('cep')) {
-            $dados['cep'] = preg_replace('/\D/', '', $this->cep ?? '');
+        if ($this->has('cep') && $this->cep !== null) {
+            $dados['cep'] = preg_replace('/\D/', '', $this->cep);
         }
 
-        if ($this->has('logradouro')) {
-            $dados['logradouro'] = trim($this->logradouro ?? '');
+        if ($this->has('logradouro') && $this->logradouro !== null) {
+            $dados['logradouro'] = trim($this->logradouro);
         }
 
-        if ($this->has('bairro')) {
-            $dados['bairro'] = trim($this->bairro ?? '');
+        if ($this->has('bairro') && $this->bairro !== null) {
+            $dados['bairro'] = trim($this->bairro);
         }
 
-        if ($this->has('cidade')) {
-            $dados['cidade'] = trim($this->cidade ?? '');
+        if ($this->has('cidade') && $this->cidade !== null) {
+            $dados['cidade'] = trim($this->cidade);
         }
 
-        if ($this->has('uf')) {
-            $dados['uf'] = strtoupper(trim($this->uf ?? ''));
+        if ($this->has('uf') && $this->uf !== null) {
+            $dados['uf'] = strtoupper(trim($this->uf));
         }
 
         $this->merge($dados);

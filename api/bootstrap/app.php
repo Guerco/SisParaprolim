@@ -77,14 +77,14 @@ return Application::configure(basePath: dirname(__DIR__))
                 }
             }
 
-            if ($e->getCode() === '23000') {
-                return response()->json(
-                    ['message' => 'Não foi possível concluir a operação porque o registro está vinculado a outros registros.'],
-                    409,
-                    [],
-                    JSON_PRETTY_PRINT
-                );
-            }
+            // if ($e->getCode() === '23000') {
+            //     return response()->json(
+            //         ['message' => 'Não foi possível concluir a operação porque o registro está vinculado a outros registros.'],
+            //         409,
+            //         [],
+            //         JSON_PRETTY_PRINT
+            //     );
+            // }
 
             return null;
         });

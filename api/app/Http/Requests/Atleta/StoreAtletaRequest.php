@@ -26,13 +26,12 @@ class StoreAtletaRequest extends FormRequest
     {
         $dados = [];
 
+        // Campos de texto normais
         $campos = [
             'nome',
             'uf_nascimento',
             'sexo',
             'estado_civil',
-            'telefone_1',
-            'telefone_2',
             'email',
             'org_expedidor_documento',
             'uf_registro_documento',
@@ -46,63 +45,45 @@ class StoreAtletaRequest extends FormRequest
             'endereco_cidade',
             'endereco_uf',
             'cuidados_especiais',
-            // 'esta_ativo',
-            // 'inativado_em',
             'motivo_inatividade',
         ];
 
         foreach ($campos as $campo) {
-            if ($this->has($campo)) {
+            if ($this->has($campo) && $this->$campo !== null) {
                 $dados[$campo] = trim((string) $this->$campo);
             }
         }
 
-        if ($this->has('cpf')) {
-            $dados['cpf'] = preg_replace('/\D/', '', $this->cpf ?? '');
+        // Campos numéricos que precisam de limpeza (preg_replace)
+        $camposNumericos = [
+            'cpf',
+            'nis',
+            'cpf_responsavel',
+            'telefone_1',
+            'telefone_2',
+            'endereco_cep',
+        ];
+
+        foreach ($camposNumericos as $campo) {
+            if ($this->has($campo) && $this->$campo !== null) {
+                $dados[$campo] = preg_replace('/\D/', '', $this->$campo);
+            }
         }
 
-        if ($this->has('nis')) {
-            $dados['nis'] = preg_replace('/\D/', '', $this->nis ?? '');
-        }
+        // Campos que precisam de strtoupper + trim
+        $camposMaiusculos = [
+            'sexo',
+            'uf_nascimento',
+            'uf_registro_documento',
+            'endereco_uf',
+            'estado_civil',
+            'motivo_inatividade',
+        ];
 
-        if ($this->has('cpf_responsavel')) {
-            $dados['cpf_responsavel'] = preg_replace('/\D/', '', $this->cpf_responsavel ?? '');
-        }
-
-        if ($this->has('telefone_1')) {
-            $dados['telefone_1'] = preg_replace('/\D/', '', $this->telefone_1 ?? '');
-        }
-
-        if ($this->has('telefone_2')) {
-            $dados['telefone_2'] = preg_replace('/\D/', '', $this->telefone_2 ?? '');
-        }
-
-        if ($this->has('endereco_cep')) {
-            $dados['endereco_cep'] = preg_replace('/\D/', '', $this->endereco_cep ?? '');
-        }
-
-        if ($this->has('sexo')) {
-            $dados['sexo'] = strtoupper(trim($this->sexo ?? ''));
-        }
-
-        if ($this->has('uf_nascimento')) {
-            $dados['uf_nascimento'] = strtoupper(trim($this->uf_nascimento ?? ''));
-        }
-
-        if ($this->has('uf_registro_documento')) {
-            $dados['uf_registro_documento'] = strtoupper(trim($this->uf_registro_documento ?? ''));
-        }
-
-        if ($this->has('endereco_uf')) {
-            $dados['endereco_uf'] = strtoupper(trim($this->endereco_uf ?? ''));
-        }
-
-        if ($this->has('estado_civil')) {
-            $dados['estado_civil'] = strtoupper(trim($this->estado_civil ?? ''));
-        }
-
-        if ($this->has('motivo_inatividade')) {
-            $dados['motivo_inatividade'] = strtoupper(trim($this->motivo_inatividade ?? ''));
+        foreach ($camposMaiusculos as $campo) {
+            if ($this->has($campo) && $this->$campo !== null) {
+                $dados[$campo] = strtoupper(trim((string) $this->$campo));
+            }
         }
 
         $this->merge($dados);

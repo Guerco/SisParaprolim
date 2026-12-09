@@ -18,15 +18,15 @@ class StoreDeficienciaRequest extends FormRequest
     {
         $dados = [];
 
-        if ($this->has('cid_10')) {
-            $dados['cid_10'] = strtoupper(trim($this->cid_10 ?? ''));
+        if ($this->has('cid_10') && $this->cid_10 !== null) {
+            $dados['cid_10'] = strtoupper(trim($this->cid_10));
         }
 
-        if ($this->has('descricao_deficiencia')) {
-            $dados['descricao_deficiencia'] = trim($this->descricao_deficiencia ?? '');
+        if ($this->has('descricao_deficiencia') && $this->descricao_deficiencia !== null) {
+            $dados['descricao_deficiencia'] = trim($this->descricao_deficiencia);
         }
 
-        if ($this->has('tipo_deficiencia_id')) {
+        if ($this->has('tipo_deficiencia_id') && $this->tipo_deficiencia_id !== null) {
             $dados['tipo_deficiencia_id'] = (int) $this->tipo_deficiencia_id;
         }
 

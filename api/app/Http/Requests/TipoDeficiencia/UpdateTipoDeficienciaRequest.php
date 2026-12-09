@@ -4,7 +4,7 @@ namespace App\Http\Requests\TipoDeficiencia;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule; 
+use Illuminate\Validation\Rule;
 
 class UpdateTipoDeficienciaRequest extends FormRequest
 {
@@ -23,12 +23,12 @@ class UpdateTipoDeficienciaRequest extends FormRequest
     {
         $dados = [];
 
-        if ($this->has('tipo')) {
-            $dados['tipo'] = strtoupper(trim($this->tipo ?? ''));
+        if ($this->has('tipo') && $this->tipo !== null) {
+            $dados['tipo'] = strtoupper(trim($this->tipo));
         }
 
-        if ($this->has('descricao')) {
-            $dados['descricao'] = trim($this->descricao ?? '');
+        if ($this->has('descricao') && $this->descricao !== null) {
+            $dados['descricao'] = trim($this->descricao);
         }
 
         $this->merge($dados);
@@ -61,14 +61,15 @@ class UpdateTipoDeficienciaRequest extends FormRequest
         return $regras;
     }
 
-    public function messages() : array {
+    public function messages(): array
+    {
         return [
             'tipo.string' => 'O tipo deve ser uma string válida.',
-            'tipo.max' => 'O tipo deve possuir no máximo 2 caracteres.',  
+            'tipo.max' => 'O tipo deve possuir no máximo 2 caracteres.',
             'tipo.unique' => 'O tipo informado já existe.',
 
             'descricao.string' => 'A descrição deve ser uma string válida.',
-            'descricao.max' => 'A descrição deve possuir no máximo 200 caracteres.',  
+            'descricao.max' => 'A descrição deve possuir no máximo 200 caracteres.',
             'descricao.unique' => 'A descrição informada já existe.',
         ];
     }
