@@ -1,3 +1,15 @@
+/* ==========================================================================
+   index.css
+   Estilos globais da aplicação (importado no main.tsx). Todo CSS no Vite é
+   global; este arquivo guarda o que várias telas compartilham.
+
+   1. Tokens         2. Reset e base      3. Estrutura da página
+   4. Estados        5. Componentes compartilhados
+   6. Responsivo
+   ========================================================================== */
+
+/* 1. TOKENS ================================================================ */
+
 :root {
     /* texto */
     --texto: #263238;
@@ -8,7 +20,6 @@
     --primaria: #263b53;
     --primaria-hover: #354f6d;
     --destaque: #4d8ac5;
-
     --secundario: #f97316;
     --secundario-hover: #ea580c;
 
@@ -35,6 +46,8 @@
     color-scheme: light;
 }
 
+/* 2. RESET E BASE ========================================================== */
+
 * {
     box-sizing: border-box;
 }
@@ -49,7 +62,8 @@ body {
     flex-direction: column;
     margin: 0;
     overflow: hidden;
-    background-color: var(--fundo-pagina);
+    background: linear-gradient(180deg, #dce9f7 0%, #ffffff 100%);
+    background-color: var(--fundo-pagina); /* fallback */
     color: var(--texto);
     font-family: var(--fonte);
     font-size: 16px;
@@ -66,6 +80,8 @@ body {
     background-color: #1769aa;
     color: #ffffff;
 }
+
+/* 3. ESTRUTURA DA PÁGINA =================================================== */
 
 .pagina {
     display: flex;
@@ -87,6 +103,16 @@ body {
     border-radius: var(--raio-grande);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
+
+/* Título de página (listagem e cadastro) */
+.titulo {
+    margin: 0 0 12px;
+    color: var(--primaria);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* 4. ESTADOS =============================================================== */
 
 .carregando {
     display: flex;
@@ -115,7 +141,7 @@ body {
     }
 }
 
-/* COMPONENTES COMPARTILHADOS */
+/* 5. COMPONENTES COMPARTILHADOS ============================================ */
 
 /* Altura única para campos e botões; cada contexto troca só a variável. */
 .campo,
@@ -126,6 +152,8 @@ body {
     font: inherit;
     font-size: 13px;
 }
+
+/* Campo ---------------------------------------------------------------- */
 
 .campo {
     min-width: 0;
@@ -141,14 +169,33 @@ body {
     box-shadow: var(--anel-foco);
 }
 
-select.campo {
-    cursor: pointer;
-}
-
 .campo:disabled {
     background-color: #edf0f3;
     color: var(--texto-suave);
     cursor: not-allowed;
+}
+
+select.campo {
+    cursor: pointer;
+}
+
+/* Filtro: rótulo + campo empilhados (filtros da listagem e cadastro) ---- */
+
+.filtro {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.filtro .rotulo {
+    color: var(--primaria);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.filtro .campo {
+    width: 100%;
 }
 
 /* Asterisco de campo obrigatório */
@@ -157,6 +204,39 @@ select.campo {
     color: #e63946;
     font-weight: bold;
 }
+
+/* Opção: checkbox dentro de uma caixa clicável ------------------------- */
+
+.opcao {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 38px;
+    padding: 8px 10px;
+    background-color: var(--superficie);
+    border: 1px solid var(--borda-campo);
+    border-radius: var(--raio);
+    color: var(--primaria);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.opcao:hover {
+    background-color: var(--hover-botao);
+    border-color: var(--borda-hover);
+}
+
+.opcao input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--primaria);
+    cursor: pointer;
+}
+
+/* Botão ---------------------------------------------------------------- */
 
 .botao {
     display: inline-flex;
@@ -213,33 +293,32 @@ select.campo {
     color: #ffffff;
 }
 
-/* Dois controles colados (campo + botão) com cantos arredondados só nas pontas. */
+/* Grupo unido: dois controles colados, cantos arredondados só nas pontas. */
+
 .grupo-unido {
     display: flex;
 }
 
-.grupo-unido> :first-child {
+.grupo-unido > :first-child {
     border-right: none;
     border-radius: var(--raio) 0 0 var(--raio);
 }
 
-.grupo-unido> :last-child {
+.grupo-unido > :last-child {
     border-radius: 0 var(--raio) var(--raio) 0;
 }
 
-.grupo-unido>.botao {
+.grupo-unido > .botao {
     flex-shrink: 0;
     width: 42px;
     padding: 0;
 }
+
+/* 6. RESPONSIVO ============================================================ */
 
 @media (max-width: 600px) {
     .pagina,
     .cartao {
         padding: 12px;
     }
-}
-
-body {
-    background: linear-gradient(180deg, #dce9f7 0%, #ffffff 100%);
 }

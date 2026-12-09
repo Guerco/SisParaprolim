@@ -144,8 +144,8 @@ export default function AtletaCadastroPage() {
             <CadastroSecao titulo="Dados pessoais">
                 <CampoTexto {...campo('nome')} rotulo="Nome" obrigatorio maxLength={200} className="campo-duplo" />
                 <CampoSelect {...campo('sexo')} rotulo="Sexo" obrigatorio opcoes={SEXOS} />
-                <CampoTexto {...campo('data_nascimento')} rotulo="Data de nascimento" tipo="date" />
-                <CampoCombo {...campo('uf_nascimento')} rotulo="UF de nascimento" opcoes={UFS} />
+                <CampoTexto {...campo('data_nascimento')} obrigatorio rotulo="Data de nascimento" tipo="date" />
+                <CampoCombo {...campo('uf_nascimento')} obrigatorio rotulo="UF de nascimento" opcoes={UFS} />
                 <CampoSelect {...campo('estado_civil')} rotulo="Estado civil" opcoes={ESTADOS_CIVIS} />
                 <CampoTexto {...campo('nome_mae')} rotulo="Nome da mãe" maxLength={200} className="campo-duplo" />
                 <CampoTexto {...campo('nome_pai')} rotulo="Nome do pai" maxLength={200} className="campo-duplo" />

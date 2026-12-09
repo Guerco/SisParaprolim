@@ -1,22 +1,22 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import CadastroShell from '../../components/cadastro/CadastroShell';
-
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import CadastroShell from '../../components/cadastro/CadastroShell';
+import CampoTexto from '../../components/cadastro/CampoTexto';
+import CampoCombo from '../../components/cadastro/CampoCombo';
 import { criarCep } from '../../services/CepService';
-import { mascararCep, apenasNumeros } from '../../utils/formatadores';
+import { UFS } from '../../constants/opcoes';
+import { mascaraCep, soDigitos } from '../../utils/mascaras';
 
 export default function CepCadastroPage() {
     const navegar = useNavigate();
+    const queryClient = useQueryClient();
 
-    // Estados do formulário
     const [cep, setCep] = useState('');
     const [logradouro, setLogradouro] = useState('');
     const [bairro, setBairro] = useState('');
     const [cidade, setCidade] = useState('');
-    const [uf, setUf] = useState('');
-
-    const queryClient = useQueryClient();
+    const [uf, setUf] = useState('RJ');
 
     const { mutate, isPending } = useMutation({
         mutationFn: criarCep,
@@ -27,7 +27,13 @@ export default function CepCadastroPage() {
     });
 
     function salvar() {
-        mutate({ cep: apenasNumeros(cep), logradouro, bairro, cidade, uf });
+        mutate({
+            cep: soDigitos(cep),
+            logradouro: logradouro.trim(),
+            bairro: bairro.trim(),
+            cidade: cidade.trim(),
+            uf,
+        });
     }
 
     return <>
@@ -35,73 +41,52 @@ export default function CepCadastroPage() {
 
         <CadastroShell
             titulo="Cadastro de CEP"
+            salvando={isPending}
             aoSalvar={salvar}
             aoVoltar={() => navegar('/listagem/ceps')}
-            salvando={isPending}
         >
-            <div className="filtro">
-                <label className="rotulo" htmlFor="cep">CEP</label>
-                <input
-                    className="campo"
-                    id="cep"
-                    name="cep"
-                    maxLength={9}
-                    inputMode="numeric"
-                    placeholder="00000-000"
-                    required
-                    value={cep}
-                    onChange={(e) => setCep(mascararCep(e.target.value))}
-                />
-            </div>
-
-            <div className="filtro campo-largo">
-                <label className="rotulo" htmlFor="logradouro">Logradouro</label>
-                <input
-                    className="campo"
-                    id="logradouro"
-                    name="logradouro"
-                    required
-                    value={logradouro}
-                    onChange={(e) => setLogradouro(e.target.value)}
-                />
-            </div>
-
-            <div className="filtro">
-                <label className="rotulo" htmlFor="bairro">Bairro</label>
-                <input
-                    className="campo"
-                    id="bairro"
-                    name="bairro"
-                    required
-                    value={bairro}
-                    onChange={(e) => setBairro(e.target.value)}
-                />
-            </div>
-
-            <div className="filtro">
-                <label className="rotulo" htmlFor="cidade">Cidade</label>
-                <input
-                    className="campo"
-                    id="cidade"
-                    name="cidade"
-                    required
-                    value={cidade}
-                    onChange={(e) => setCidade(e.target.value)}
-                />
-            </div>
-
-            <div className="filtro">
-                <label className="rotulo" htmlFor="uf">UF</label>
-                <input
-                    className="campo"
-                    id="uf"
-                    name="uf"
-                    maxLength={2}
-                    required
-                    value={uf}
-                    onChange={(e) => setUf(e.target.value)}
-                />
-            </div>
+            <CampoTexto
+                id="cep"
+                rotulo="CEP"
+                valor={cep}
+                aoMudar={setCep}
+                mascara={mascaraCep}
+                minLength={9}
+                obrigatorio
+            />
+            <CampoTexto
+                id="logradouro"
+                rotulo="Logradouro"
+                valor={logradouro}
+                aoMudar={setLogradouro}
+                maxLength={200}
+                obrigatorio
+                className="campo-duplo"
+            />
+            <CampoTexto
+                id="bairro"
+                rotulo="Bairro"
+                valor={bairro}
+                aoMudar={setBairro}
+                maxLength={200}
+                obrigatorio
+            />
+            <CampoTexto
+                id="cidade"
+                rotulo="Cidade"
+                valor={cidade}
+                aoMudar={setCidade}
+                maxLength={200}
+                obrigatorio
+            />
+            <CampoCombo
+                id="uf"
+                rotulo="UF"
+                valor={uf}
+                opcoes={UFS}
+                obrigatorio
+                aoMudar={setUf}
+            />
         </CadastroShell>
     </>;
 }

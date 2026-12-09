@@ -1,7 +1,8 @@
 /* ==========================================================================
    Listagem.css
-   Depende do index.css: tokens globais, reset, #root, .pagina e os
-   componentes compartilhados (.campo, .botao, .botao--primario, .grupo-unido).
+   Estilos exclusivos das telas de listagem.
+   Depende do index.css: tokens, .pagina, .cartao, .titulo e os componentes
+   compartilhados (.campo, .filtro, .opcao, .botao, .grupo-unido).
 
    1. Container    2. Barra de busca    3. Filtros
    4. Tabela       5. Paginação         6. Responsivo
@@ -23,13 +24,6 @@
     min-height: 0;
 }
 
-.titulo {
-    margin: 0 0 12px;
-    color: var(--primaria);
-    font-size: 16px;
-    font-weight: 700;
-}
-
 /* O "painel-listagem" agrupa barra, filtros, tabela e paginação numa única borda.
    Os divisores entre as partes vêm das regras abaixo, não de cada bloco. */
 .painel-listagem {
@@ -43,8 +37,8 @@
     border-radius: var(--raio-grande);
 }
 
-.painel-listagem>*+*,
-.form-listagem>*+* {
+.painel-listagem > * + *,
+.form-listagem > * + * {
     border-top: 1px solid var(--borda);
 }
 
@@ -133,52 +127,6 @@
 
 .filtros[hidden] {
     display: none;
-}
-
-.filtro {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    min-width: 0;
-}
-
-.filtro .rotulo {
-    color: var(--primaria);
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.filtro .campo {
-    width: 100%;
-}
-
-.opcao {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 38px;
-    padding: 8px 10px;
-    background-color: var(--superficie);
-    border: 1px solid var(--borda-campo);
-    border-radius: var(--raio);
-    color: var(--primaria);
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.opcao:hover {
-    background-color: var(--hover-botao);
-    border-color: var(--borda-hover);
-}
-
-.opcao input {
-    width: 16px;
-    height: 16px;
-    margin: 0;
-    accent-color: var(--primaria);
-    cursor: pointer;
 }
 
 /* Filtro de intervalo de datas: dois campos dentro de uma única borda. */

@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import CadastroShell from '../../components/cadastro/CadastroShell';
+import CampoTexto from '../../components/cadastro/CampoTexto';
+import CampoCombo from '../../components/cadastro/CampoCombo';
 import { criarDeficiencia } from '../../services/DeficienciaService';
 import { useTiposDeficiencia } from '../../hooks/useTiposDeficiencia';
-import CampoSelect from '../../components/cadastro/CampoSelect';
 
 export default function DeficienciaCadastroPage() {
     const navegar = useNavigate();
@@ -25,9 +26,9 @@ export default function DeficienciaCadastroPage() {
 
     function salvar() {
         mutate({
-            cid_10: cid10,
+            cid_10: cid10.trim(),
             tipo_deficiencia_id: Number(tipoId),
-            descricao_deficiencia: descricao,
+            descricao_deficiencia: descricao.trim(),
         });
     }
 
@@ -40,20 +41,15 @@ export default function DeficienciaCadastroPage() {
             aoSalvar={salvar}
             aoVoltar={() => navegar('/listagem/deficiencias')}
         >
-            <div className="filtro">
-                <label className="rotulo" htmlFor="cid_10">CID-10</label>
-                <input
-                    className="campo"
-                    id="cid_10"
-                    name="cid_10"
-                    maxLength={10}
-                    required
-                    value={cid10}
-                    onChange={(e) => setCid10(e.target.value)}
-                />
-            </div>
-
-            <CampoSelect
+            <CampoTexto
+                id="cid_10"
+                rotulo="CID-10"
+                valor={cid10}
+                aoMudar={setCid10}
+                maxLength={10}
+                obrigatorio
+            />
+            <CampoCombo
                 id="tipo_deficiencia_id"
                 rotulo="Tipo"
                 valor={tipoId}
@@ -62,18 +58,15 @@ export default function DeficienciaCadastroPage() {
                 obrigatorio
                 aoMudar={setTipoId}
             />
-
-            <div className="filtro campo-largo">
-                <label className="rotulo" htmlFor="descricao_deficiencia">Descrição</label>
-                <input
-                    className="campo"
-                    id="descricao_deficiencia"
-                    name="descricao_deficiencia"
-                    required
-                    value={descricao}
-                    onChange={(e) => setDescricao(e.target.value)}
-                />
-            </div>
+            <CampoTexto
+                id="descricao_deficiencia"
+                rotulo="Descrição"
+                valor={descricao}
+                aoMudar={setDescricao}
+                maxLength={200}
+                obrigatorio
+                className="campo-largo"
+            />
         </CadastroShell>
     </>;
 }

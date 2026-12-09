@@ -1,17 +1,16 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import CadastroShell from '../../components/cadastro/CadastroShell';
-
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import CadastroShell from '../../components/cadastro/CadastroShell';
+import CampoTexto from '../../components/cadastro/CampoTexto';
 import { criarTipoDeficiencia } from '../../services/TipoDeficienciaService';
 
 export default function TipoDeficienciaCadastroPage() {
     const navegar = useNavigate();
+    const queryClient = useQueryClient();
+
     const [tipo, setTipo] = useState('');
     const [descricao, setDescricao] = useState('');
-
-    // dentro do componente, junto dos useState:
-    const queryClient = useQueryClient();
 
     const { mutate, isPending } = useMutation({
         mutationFn: criarTipoDeficiencia,
@@ -22,7 +21,7 @@ export default function TipoDeficienciaCadastroPage() {
     });
 
     function salvar() {
-        mutate({ tipo, descricao });
+        mutate({ tipo: tipo.trim(), descricao: descricao.trim() });
     }
 
     return <>
@@ -30,34 +29,28 @@ export default function TipoDeficienciaCadastroPage() {
 
         <CadastroShell
             titulo="Cadastro de Tipo de Deficiência"
+            salvando={isPending}
             aoSalvar={salvar}
             aoVoltar={() => navegar('/listagem/tipos-deficiencias')}
-            salvando={isPending}
         >
-            <div className="filtro">
-                <label className="rotulo" htmlFor="tipo">Tipo</label>
-                <input
-                    className="campo"
-                    id="tipo"
-                    name="tipo"
-                    maxLength={2}
-                    required
-                    value={tipo}
-                    onChange={(e) => setTipo(e.target.value)}
-                />
-            </div>
-
-            <div className="filtro campo-largo">
-                <label className="rotulo" htmlFor="descricao">Descrição</label>
-                <input
-                    className="campo"
-                    id="descricao"
-                    name="descricao"
-                    required
-                    value={descricao}
-                    onChange={(e) => setDescricao(e.target.value)}
-                />
-            </div>
+            <CampoTexto
+                id="tipo"
+                rotulo="Tipo"
+                valor={tipo}
+                aoMudar={setTipo}
+                maxLength={2}
+                minLength={2}
+                obrigatorio
+            />
+            <CampoTexto
+                id="descricao"
+                rotulo="Descrição"
+                valor={descricao}
+                aoMudar={setDescricao}
+                maxLength={100}
+                obrigatorio
+                className="campo-largo"
+            />
         </CadastroShell>
     </>;
 }

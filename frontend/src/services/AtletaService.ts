@@ -20,5 +20,6 @@ export async function listarTodosAtletas(params?: ParamsAtletaIndex) {
 }
 
 export function criarAtleta(dados: AtletaCadastro) {
+    console.log(dados)
     return http.post<unknown>(rotas.atleta.store, dados);
 }
