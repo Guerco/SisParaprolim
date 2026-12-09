@@ -7,14 +7,17 @@ interface CampoSelectProps {
     opcoes?: Opcao[];
     carregando?: boolean;
     obrigatorio?: boolean;
+    className?: string;
     aoMudar: (valor: string) => void;
 }
 
 export default function CampoSelect(
-    { id, rotulo, valor, opcoes = [], carregando = false, obrigatorio, aoMudar }: CampoSelectProps
+    { id, rotulo, valor, opcoes = [], carregando = false, obrigatorio, className = '', aoMudar }: CampoSelectProps
 ) {
-    return <div className="filtro">
-        <label className="rotulo" htmlFor={id}>{rotulo}</label>
+    return <div className={`filtro ${className}`}>
+        <label className={`rotulo${obrigatorio ? ' obrigatorio' : ''}`} htmlFor={id}>
+            {rotulo}
+        </label>
         <select
             className="campo"
             id={id}

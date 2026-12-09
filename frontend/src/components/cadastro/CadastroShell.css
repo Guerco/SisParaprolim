@@ -43,6 +43,150 @@
     grid-column: 1 / -1;
 }
 
+/* SEÇÕES ------------------------------------------------------------ */
+.secao {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid; /* herda as colunas do corpo */
+    gap: 16px;
+}
+
+.secao + .secao {
+    margin-top: 12px;
+}
+
+.secao-titulo {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--destaque);
+    color: var(--primaria);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.secao-topo {
+    --altura: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.secao-topo h3 {
+    margin: 0;
+    font-size: inherit;
+}
+
+.campo-duplo {
+    grid-column: span 2;
+}
+
+.dica {
+    color: var(--texto-suave);
+    font-size: 12px;
+}
+
+/* COMBO (select com busca) ------------------------------------------ */
+.combo {
+    position: relative;
+}
+
+.combo .campo {
+    width: 100%;
+}
+
+.combo-lista {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 5;
+    max-height: 220px;
+    margin: 0;
+    padding: 4px;
+    overflow-y: auto;
+    list-style: none;
+    background-color: var(--superficie);
+    border: 1px solid var(--borda-campo);
+    border-radius: var(--raio);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.combo-opcao,
+.combo-vazio {
+    padding: 8px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.combo-opcao {
+    cursor: pointer;
+}
+
+.combo-opcao.ativa {
+    background-color: var(--hover-botao);
+    color: var(--texto-realce);
+}
+
+.combo-opcao[aria-selected="true"] {
+    font-weight: 700;
+}
+
+.combo-vazio {
+    color: var(--texto-suave);
+}
+
+/* LISTA REPETÍVEL --------------------------------------------------- */
+.lista-vazia {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+.linha-repetivel {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 12px;
+    background-color: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+}
+
+.linha-campos {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 12px;
+    min-width: 0;
+}
+
+.botao-remover {
+    flex-shrink: 0;
+    width: 38px;
+    padding: 0;
+    color: #b42318;
+}
+
+.botao-remover:hover:not(:disabled) {
+    background-color: #fdecea;
+    border-color: #f1a9a0;
+    color: #b42318;
+}
+
+@media (max-width: 600px) {
+    .campo-duplo {
+        grid-column: 1 / -1;
+    }
+
+    .linha-campos {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
 @media (max-width: 850px) {
     .cadastro-corpo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

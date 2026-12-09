@@ -145,6 +145,19 @@ select.campo {
     cursor: pointer;
 }
 
+.campo:disabled {
+    background-color: #edf0f3;
+    color: var(--texto-suave);
+    cursor: not-allowed;
+}
+
+/* Asterisco de campo obrigatório */
+.rotulo.obrigatorio::after {
+    content: " *";
+    color: #e63946;
+    font-weight: bold;
+}
+
 .botao {
     display: inline-flex;
     align-items: center;

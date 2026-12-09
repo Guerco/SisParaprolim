@@ -12,6 +12,7 @@ import { useState } from 'react';
 import type { ParamsAtletaIndex } from '../../../api/rotas';
 import ModalExportar from '../ModalExportar';
 import { listarTodosAtletas } from '../../../services/AtletaService';
+import CabecalhoPagina from '../../layout/CabecalhoPagina';
 
 const PLACEHOLDER_BUSCA = "Buscar por Nome, CPF ou Número Cadastro";
 const OPCOES_ORDENACAO = [
@@ -129,7 +130,10 @@ export default function ListagemAtleta(
     }
 
     return <div className="container-listagem">
-        <h2 className="titulo">Listagem de Atletas</h2>
+        <CabecalhoPagina
+            titulo="Listagem de Atletas"
+            acao={{ rotulo: 'Novo', para: '/cadastro/atletas' }}
+        />
 
         <div className="painel-listagem">
             <form

@@ -3,6 +3,7 @@ import { rotas, type ParamsModalidadeIndex } from "../api/rotas";
 import type PaginacaoResposta from "../types/PaginacaoResposta";
 import type ModalidadeListagem from "../types/entidades/modalidade/ModalidadeListagem";
 import type ModalidadeCadastro from "../types/entidades/modalidade/ModalidadeCadastro";
+import type Opcao from "../types/Opcao";
 
 export function listarModalidades(params?: ParamsModalidadeIndex) {
     return http.get<PaginacaoResposta<ModalidadeListagem>>(
@@ -13,4 +14,8 @@ export function listarModalidades(params?: ParamsModalidadeIndex) {
 
 export function criarModalidade(dados: ModalidadeCadastro) {
     return http.post<ModalidadeListagem>(rotas.modalidade.store, dados);
+}
+
+export function listarOpcoesModalidades() {
+    return http.get<Opcao[]>(rotas.modalidade.opcoes);
 }

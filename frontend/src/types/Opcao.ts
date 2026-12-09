@@ -1,4 +1,4 @@
 export default interface Opcao {
-    id: number;
+    id: number | string;
     rotulo: string;
 }

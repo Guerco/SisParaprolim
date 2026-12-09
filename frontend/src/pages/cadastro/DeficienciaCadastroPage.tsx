@@ -3,8 +3,8 @@ import { useNavigate } from 'react-router';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import CadastroShell from '../../components/cadastro/CadastroShell';
 import { criarDeficiencia } from '../../services/DeficienciaService';
-import { useTiposDeficiencia } from '../../hooks/useTipoDeficiencia';
-import CampoSelect from '../../components/cadastro/CampoSeletc';
+import { useTiposDeficiencia } from '../../hooks/useTiposDeficiencia';
+import CampoSelect from '../../components/cadastro/CampoSelect';
 
 export default function DeficienciaCadastroPage() {
     const navegar = useNavigate();

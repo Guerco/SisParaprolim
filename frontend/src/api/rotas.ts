@@ -43,17 +43,21 @@ export const rotas = {
     modalidade: {
         index: "/modalidades",
         store: "/modalidades",
+        opcoes: "/modalidades/opcoes",
     },
     deficiencia: {
         index: "/deficiencias",
         store: "/deficiencias",
+        opcoes: "/deficiencias/opcoes",
     },
     cep: {
         index: "/ceps",
         store: "/ceps",
+        buscar: (cep: string) => `/ceps/buscar/${cep}`,
     },
     atleta: {
         index: "/atletas",
+        store: "/atletas",
     },
     tipoDeficiencia: {
         index: "/tipos-deficiencias",

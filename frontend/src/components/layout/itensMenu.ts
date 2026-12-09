@@ -16,6 +16,7 @@ export const ITENS_MENU: ItemMenu[] = [
     {
         descricao: 'Cadastro',
         subitens: [
+            { descricao: 'Atleta', rota: '/cadastro/atletas' },
             { descricao: 'CEP', rota: '/cadastro/ceps' },
             { descricao: 'Deficiência', rota: '/cadastro/deficiencias' },
             { descricao: 'Modalidade', rota: '/cadastro/modalidades' },

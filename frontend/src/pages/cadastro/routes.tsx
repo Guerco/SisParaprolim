@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router";
+import AtletaCadastroPage from "./AtletaCadastroPage";
 import CepCadastroPage from "./CepCadastroPage";
 import DeficienciaCadastroPage from "./DeficienciaCadastroPage";
 import ModalidadeCadastroPage from "./ModalidadeCadastroPage";
@@ -6,6 +7,7 @@ import TipoDeficienciaCadastroPage from "./TipoDeficienciaCadastroPage";
 
 const CadastroRouter = () => (
     <Routes>
+        <Route path="atletas" element={<AtletaCadastroPage />} />
         <Route path="ceps" element={<CepCadastroPage />} />
         <Route path="deficiencias" element={<DeficienciaCadastroPage />} />
         <Route path="modalidades" element={<ModalidadeCadastroPage />} />
