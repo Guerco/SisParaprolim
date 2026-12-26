@@ -28,3 +28,7 @@ export function buscarCepId(id: string) {
 export function atualizarCep(id: string, dados: CepCadastro) {
     return http.put<unknown>(rotas.cep.update(id), dados);
 }
+
+export function excluirCep(id: number) {
+    return http.delete<void>(rotas.cep.destroy(id));
+}
