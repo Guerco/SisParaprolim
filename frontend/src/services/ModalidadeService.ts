@@ -28,3 +28,7 @@ export function buscarModalidade(id: string) {
 export function atualizarModalidade(id: string, dados: ModalidadeCadastro) {
     return http.put<unknown>(rotas.modalidade.update(id), dados);
 }
+
+export function excluirModalidade(id: number) {
+    return http.delete<void>(rotas.modalidade.destroy(id));
+}
