@@ -1,25 +1,65 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useNavigate, useParams } from 'react-router';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import CadastroShell from '../../components/cadastro/CadastroShell';
 import CampoTexto from '../../components/cadastro/CampoTexto';
 import CampoCombo from '../../components/cadastro/CampoCombo';
-import { criarCep } from '../../services/CepService';
+import { useModoCadastro } from '../../hooks/useModoCadastro';
+import {
+    atualizarCep,
+    buscarCepId,
+    criarCep,
+} from '../../services/CepService';
 import { UFS } from '../../constants/opcoes';
 import { mascaraCep, soDigitos } from '../../utils/mascaras';
+import type CepCadastro from '../../types/entidades/cep/CepCadastro';
 
+interface FormularioProps {
+    id?: string;
+    inicial?: {
+        cep: string;
+        logradouro: string;
+        bairro: string;
+        cidade: string;
+        uf: string;
+    };
+}
+
+// Carrega o registro (se houver :id) e só então monta o formulário,
+// que usa os dados como valor inicial dos campos.
 export default function CepCadastroPage() {
+    const { id } = useParams();
+
+    const registro = useQuery({
+        queryKey: ["ceps", "detalhe", id],
+        queryFn: () => buscarCepId(id!),
+        enabled: id !== undefined,
+        gcTime: 0, // sem cache: sempre abre com o dado atual do servidor
+    });
+
+    if (id !== undefined && !registro.data) {
+        return <p className="carregando" role="status">Carregando...</p>;
+    }
+
+    return <Formulario id={id} inicial={registro.data?.data} />;
+}
+
+function Formulario({ id, inicial }: FormularioProps) {
     const navegar = useNavigate();
     const queryClient = useQueryClient();
+    const modo = useModoCadastro(id);
 
-    const [cep, setCep] = useState('');
-    const [logradouro, setLogradouro] = useState('');
-    const [bairro, setBairro] = useState('');
-    const [cidade, setCidade] = useState('');
-    const [uf, setUf] = useState('RJ');
+    // O campo CEP é exibido com máscara (00000-000), então aplicamos
+    // mascaraCep no valor inicial para o usuário ver o formato correto.
+    const [cep, setCep] = useState(mascaraCep(inicial?.cep ?? ''));
+    const [logradouro, setLogradouro] = useState(inicial?.logradouro ?? '');
+    const [bairro, setBairro] = useState(inicial?.bairro ?? '');
+    const [cidade, setCidade] = useState(inicial?.cidade ?? '');
+    const [uf, setUf] = useState(inicial?.uf ?? 'RJ');
 
     const { mutate, isPending } = useMutation({
-        mutationFn: criarCep,
+        mutationFn: (dados: CepCadastro) =>
+            id ? atualizarCep(id, dados) : criarCep(dados),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["ceps"] });
             navegar('/listagem/ceps');
@@ -36,11 +76,14 @@ export default function CepCadastroPage() {
         });
     }
 
+    const titulo = modo.existente ? 'CEP' : 'Cadastro de CEP';
+
     return <>
-        <title>Cadastro de CEP</title>
+        <title>{titulo}</title>
 
         <CadastroShell
-            titulo="Cadastro de CEP"
+            titulo={titulo}
+            modo={modo}
             salvando={isPending}
             aoSalvar={salvar}
             aoVoltar={() => navegar('/listagem/ceps')}

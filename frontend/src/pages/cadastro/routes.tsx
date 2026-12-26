@@ -9,6 +9,7 @@ const CadastroRouter = () => (
     <Routes>
         <Route path="atletas" element={<AtletaCadastroPage />} />
         <Route path="ceps" element={<CepCadastroPage />} />
+        <Route path="ceps/:id" element={<CepCadastroPage />} />
         <Route path="deficiencias" element={<DeficienciaCadastroPage />} />
         <Route path="modalidades" element={<ModalidadeCadastroPage />} />
         <Route path="modalidades/:id" element={<ModalidadeCadastroPage />} />

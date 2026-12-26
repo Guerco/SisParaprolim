@@ -4,6 +4,7 @@ import type PaginacaoResposta from "../types/PaginacaoResposta";
 import type CepCadastro from "../types/entidades/cep/CepCadastro";
 import type CepListagem from "../types/entidades/cep/CepListagem";
 import type CepBusca from "../types/entidades/cep/CepBusca";
+import type CepDetalhe from "../types/entidades/cep/CepDetalhe";
 
 export function listarCeps(params?: ParamsCepIndex) {
     return http.get<PaginacaoResposta<CepListagem>>(
@@ -18,4 +19,12 @@ export function criarCep(dados: CepCadastro) {
 
 export function buscarCep(cep: string) {
     return http.get<CepBusca>(rotas.cep.buscar(cep));
+}
+
+export function buscarCepId(id: string) {
+    return http.get<CepDetalhe>(rotas.cep.show(id));
+}
+
+export function atualizarCep(id: string, dados: CepCadastro) {
+    return http.put<unknown>(rotas.cep.update(id), dados);
 }

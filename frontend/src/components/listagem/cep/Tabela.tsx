@@ -6,7 +6,7 @@ interface TabelaProps {
     carregando: boolean;
 }
 
-const COLUNAS = 6;
+const COLUNAS = 7;
 
 export default function Tabela(
     { ceps, carregando }: TabelaProps
@@ -22,6 +22,7 @@ export default function Tabela(
                         <th scope="col">Bairro</th>
                         <th scope="col">Cidade</th>
                         <th scope="col">UF</th>
+                        <th scope="col" className="coluna-acoes" aria-label="Ações" />
                     </tr>
                 </thead>
                 <tbody>

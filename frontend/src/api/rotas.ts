@@ -56,6 +56,8 @@ export const rotas = {
         index: "/ceps",
         store: "/ceps",
         buscar: (cep: string) => `/ceps/buscar/${cep}`,
+        show: (id: string) => `/ceps/${id}`,
+        update: (id: string) => `/ceps/${id}`,
     },
     atleta: {
         index: "/atletas",
