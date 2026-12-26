@@ -20,6 +20,7 @@ async function tratarResposta<T>(res: Response): Promise<T> {
         // 422 entra aqui depois (erros por campo)
         throw new Error(`Erro ${res.status}`);
     }
+    if (res.status === 204) return undefined as T;
     return res.json() as Promise<T>;
 }
 

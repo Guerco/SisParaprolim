@@ -274,7 +274,13 @@
 }
 
 .coluna-acoes {
-    width: 72px;
+    width: 100px;
+}
+
+.acoes-linha {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
 }
 
 .botao-icone {

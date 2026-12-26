@@ -73,5 +73,6 @@ export const rotas = {
         opcoes: "/tipos-deficiencias/opcoes",
         show: (id: string) => `/tipos-deficiencias/${id}`,
         update: (id: string) => `/tipos-deficiencias/${id}`,
+        destroy: (id: number) => `/tipos-deficiencias/${id}`,
     },
 } as const;

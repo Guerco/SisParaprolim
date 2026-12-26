@@ -9,7 +9,7 @@ export default function TipoDeficienciaListagemPage() {
     const [aplicado, setAplicado] = useState<ParamsTipoDeficienciaIndex>({});
 
     const { data, isFetching  } = useQuery({
-        queryKey: ["tiposDeficiencias", aplicado],
+        queryKey: ["tipos-deficiencias", aplicado],
         queryFn: () => listarTiposDeficiencias(aplicado),
     });
 
