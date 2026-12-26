@@ -51,6 +51,8 @@ export const rotas = {
         index: "/deficiencias",
         store: "/deficiencias",
         opcoes: "/deficiencias/opcoes",
+        show: (id: string) => `/deficiencias/${id}`,
+        update: (id: string) => `/deficiencias/${id}`,
     },
     cep: {
         index: "/ceps",
