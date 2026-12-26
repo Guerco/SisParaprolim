@@ -152,6 +152,14 @@ export default function AtletaCadastroPage() {
                 <CampoTexto {...campo('cuidados_especiais')} rotulo="Cuidados especiais" maxLength={300} className="campo-largo" />
             </CadastroSecao>
 
+            <CadastroSecao titulo="Situação">
+                <CampoTexto {...campo('data_admissao')} rotulo="Data de admissão" tipo="date" obrigatorio />
+                <CampoSelect {...campo('esta_ativo')} rotulo="Ativo" obrigatorio opcoes={SIM_NAO} />
+                {form.esta_ativo === 'false' && (
+                    <CampoTexto {...campo('motivo_inatividade')} rotulo="Motivo da inatividade" maxLength={100} />
+                )}
+            </CadastroSecao>
+
             <CadastroSecao titulo="Contato">
                 <CampoTexto {...campo('telefone_1')} rotulo="Telefone 1" tipo="tel" mascara={mascaraTelefone} minLength={14} />
                 <CampoTexto {...campo('telefone_2')} rotulo="Telefone 2" tipo="tel" mascara={mascaraTelefone} minLength={14} />
@@ -220,14 +228,6 @@ export default function AtletaCadastroPage() {
                 <CampoTexto {...campo('validade_termo_imagem')} rotulo="Validade do termo de imagem" tipo="date" />
                 <CampoTexto {...campo('data_emissao_atestado')} rotulo="Emissão do atestado" tipo="date" />
                 <CampoTexto {...campo('data_vencimento_atestado')} rotulo="Vencimento do atestado" tipo="date" />
-            </CadastroSecao>
-
-            <CadastroSecao titulo="Situação">
-                <CampoTexto {...campo('data_admissao')} rotulo="Data de admissão" tipo="date" obrigatorio />
-                <CampoSelect {...campo('esta_ativo')} rotulo="Ativo" obrigatorio opcoes={SIM_NAO} />
-                {form.esta_ativo === 'false' && (
-                    <CampoTexto {...campo('motivo_inatividade')} rotulo="Motivo da inatividade" maxLength={100} />
-                )}
             </CadastroSecao>
 
             <ListaRepetivel
