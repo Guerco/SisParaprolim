@@ -8,6 +8,8 @@ import {
     formatarData,
     situacaoVencimento,
 } from "../../../utils/formatadores";
+import BotaoExcluir from '../BotaoExcluir';
+import { excluirAtleta } from '../../../services/AtletaService';
 
 const TITULO_VENCIMENTO = {
     vencido: "Atestado vencido",
@@ -63,7 +65,14 @@ export default function LinhaTabela({ atleta }: LinhaTabelaProps) {
                 </span>
             </td>
             <td className="centro">
-                <BotaoVisualizar para={`/cadastro/atletas/${atleta.id}`} />
+                <div className="acoes-linha">
+                    <BotaoVisualizar para={`/cadastro/atletas/${atleta.id}`} />
+                    <BotaoExcluir
+                        id={atleta.id}
+                        excluir={excluirAtleta}
+                        chaveLista={["atletas"]}
+                    />
+                </div>
             </td>
         </tr>
     );

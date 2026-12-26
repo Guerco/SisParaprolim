@@ -32,3 +32,7 @@ export function buscarAtleta(id: string) {
 export function atualizarAtleta(id: string, dados: AtletaCadastro) {
     return http.put<unknown>(rotas.atleta.update(id), dados);
 }
+
+export function excluirAtleta(id: number) {
+    return http.delete<void>(rotas.atleta.destroy(id));
+}
