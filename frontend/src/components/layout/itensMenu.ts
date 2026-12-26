@@ -1,12 +1,12 @@
 export type ItemMenu =
-    | { descricao: string; rota: string }
+    | { descricao: string; rota: string; destaque?: boolean }
     | { descricao: string; subitens: ItemMenu[] };
 
 export const ITENS_MENU: ItemMenu[] = [
     {
         descricao: 'Listagem',
         subitens: [
-            { descricao: 'Atletas', rota: '/listagem/atletas' },
+            { descricao: 'Atletas', rota: '/listagem/atletas', destaque: true },
             { descricao: 'Modalidades', rota: '/listagem/modalidades' },
             { descricao: 'Deficiências', rota: '/listagem/deficiencias' },
             { descricao: 'Tipos de Deficiência', rota: '/listagem/tipos-deficiencias' },
@@ -16,7 +16,7 @@ export const ITENS_MENU: ItemMenu[] = [
     {
         descricao: 'Cadastro',
         subitens: [
-            { descricao: 'Atleta', rota: '/cadastro/atletas' },
+            { descricao: 'Atleta', rota: '/cadastro/atletas', destaque: true },
             { descricao: 'CEP', rota: '/cadastro/ceps' },
             { descricao: 'Deficiência', rota: '/cadastro/deficiencias' },
             { descricao: 'Modalidade', rota: '/cadastro/modalidades' },

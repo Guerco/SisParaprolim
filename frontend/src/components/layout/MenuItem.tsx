@@ -13,7 +13,11 @@ export default function MenuItem({ item, aoNavegar }: MenuItemProps) {
 
     if (!('subitens' in item)) {
         return <li>
-            <NavLink to={item.rota} className="menu-link" onClick={aoNavegar}>
+            <NavLink
+                to={item.rota}
+                className={`menu-link${item.destaque ? ' destaque' : ''}`}
+                onClick={aoNavegar}
+            >
                 {item.descricao}
             </NavLink>
         </li>;

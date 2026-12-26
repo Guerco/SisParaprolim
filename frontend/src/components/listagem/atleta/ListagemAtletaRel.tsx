@@ -8,7 +8,8 @@ import {
     situacaoVencimento
 } from '../../../utils/formatadores';
 import { styles } from './listagemAtletaRelStyle';
-import logo from '../../../assets/logotipo.png'; 
+import logoParaprolim from '../../../assets/logotipo.png'; 
+import logoMarinha from '../../../assets/logotipo-marinha.png';
 
 interface ListagemAtletaRelProps {
     titulo: string;
@@ -22,6 +23,8 @@ const TITULOS_ORDENACAO: Record<string, string> = {
     data_nascimento: 'Data Nasc.',
     data_vencimento_atestado: 'Vencimento'
 };
+
+const ALTURA_LOGO = 40;
 
 export default function ListagemAtletaRel({ titulo, atletas, aplicado }: ListagemAtletaRelProps) {
     const dataEmissao = new Date().toLocaleDateString('pt-BR');
@@ -84,7 +87,10 @@ export default function ListagemAtletaRel({ titulo, atletas, aplicado }: Listage
         <Document>
             <Page size="A4" orientation="landscape" style={styles.page}>
                 
-                <Image src={logo} style={styles.headerLogo} />
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8 }}>
+                    <Image src={logoMarinha} style={{ height: ALTURA_LOGO, width: 'auto' }} />
+                    <Image src={logoParaprolim} style={{ height: ALTURA_LOGO, width: 'auto' }} />
+                </View>
                 <View style={styles.linhaDivisoria} />
 
                 <View style={styles.tituloContainer}>
