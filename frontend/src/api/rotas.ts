@@ -44,6 +44,8 @@ export const rotas = {
         index: "/modalidades",
         store: "/modalidades",
         opcoes: "/modalidades/opcoes",
+        show: (id: string) => `/modalidades/${id}`,
+        update: (id: string) => `/modalidades/${id}`,
     },
     deficiencia: {
         index: "/deficiencias",
