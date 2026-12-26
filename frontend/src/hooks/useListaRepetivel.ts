@@ -2,9 +2,14 @@ import { useRef, useState } from 'react';
 
 export type ItemLista<T> = T & { chave: number };
 
-export function useListaRepetivel<T extends object>(novo: () => T) {
+export function useListaRepetivel<T extends object>(
+    novo: () => T,
+    iniciais?: T[],
+) {
     const proxima = useRef(0);
-    const [itens, setItens] = useState<ItemLista<T>[]>([]);
+    const [itens, setItens] = useState<ItemLista<T>[]>(() =>
+        (iniciais ?? []).map((item) => ({ ...item, chave: proxima.current++ })),
+    );
 
     function adicionar() {
         const chave = proxima.current++;

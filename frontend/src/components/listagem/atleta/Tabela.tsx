@@ -9,7 +9,7 @@ interface TabelaProps {
     gerandoRelatorio?: boolean;
 }
 
-const COLUNAS = 7;
+const COLUNAS = 8;
 
 export default function Tabela(
     { atletas, carregando, aoExportar, gerandoRelatorio }: TabelaProps
@@ -26,6 +26,7 @@ export default function Tabela(
                         <th scope="col">Venc. Atestado</th>
                         <th scope="col">Sexo</th>
                         <th scope="col">Ativo</th>
+                        <th scope="col" className="coluna-acoes" aria-label="Ações" />
                     </tr>
                 </thead>
                 <tbody>

@@ -3,6 +3,7 @@ import { rotas, type ParamsAtletaIndex } from "../api/rotas";
 import type PaginacaoResposta from "../types/PaginacaoResposta";
 import type AtletaListagem from "../types/entidades/atleta/AtletaListagem";
 import type AtletaCadastro from "../types/entidades/atleta/AtletaCadastro";
+import type AtletaDetalhe from "../types/entidades/atleta/AtletaDetalhe";
 
 export function listarAtletas(params?: ParamsAtletaIndex) {
     return http.get<PaginacaoResposta<AtletaListagem>>(
@@ -22,4 +23,12 @@ export async function listarTodosAtletas(params?: ParamsAtletaIndex) {
 export function criarAtleta(dados: AtletaCadastro) {
     console.log(dados)
     return http.post<unknown>(rotas.atleta.store, dados);
+}
+
+export function buscarAtleta(id: string) {
+    return http.get<AtletaDetalhe>(rotas.atleta.show(id));
+}
+
+export function atualizarAtleta(id: string, dados: AtletaCadastro) {
+    return http.put<unknown>(rotas.atleta.update(id), dados);
 }

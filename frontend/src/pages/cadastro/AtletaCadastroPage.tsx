@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useNavigate, useParams } from 'react-router';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import CadastroShell from '../../components/cadastro/CadastroShell';
 import CadastroSecao from '../../components/cadastro/CadastroSecao';
 import CampoTexto from '../../components/cadastro/CampoTexto';
@@ -8,16 +8,23 @@ import CampoSelect from '../../components/cadastro/CampoSelect';
 import CampoCombo from '../../components/cadastro/CampoCombo';
 import CampoCheck from '../../components/cadastro/CampoCheck';
 import ListaRepetivel from '../../components/cadastro/ListaRepetivel';
+import { useModoCadastro } from '../../hooks/useModoCadastro';
 import { useListaRepetivel } from '../../hooks/useListaRepetivel';
 import { useDeficiencias } from '../../hooks/UseDeficiencias';
 import { useModalidades } from '../../hooks/UseModalidades';
 import { useCepBusca } from '../../hooks/UseCepBusca';
-import { criarAtleta } from '../../services/AtletaService';
+import {
+    atualizarAtleta,
+    buscarAtleta,
+    criarAtleta,
+} from '../../services/AtletaService';
 import { ESTADOS_CIVIS, SEXOS, SIM_NAO, UFS } from '../../constants/opcoes';
 import {
     mascaraCep, mascaraCpf, mascaraNis, mascaraTelefone, soDigitos,
 } from '../../utils/mascaras';
 import type Opcao from '../../types/Opcao';
+import type AtletaCadastro from '../../types/entidades/atleta/AtletaCadastro';
+import type AtletaDetalhe from '../../types/entidades/atleta/AtletaDetalhe';
 
 const FORM_INICIAL = {
     nome: '', sexo: '', data_nascimento: '', uf_nascimento: '', estado_civil: '',
@@ -33,27 +40,100 @@ const FORM_INICIAL = {
 };
 type Form = typeof FORM_INICIAL;
 
-const hoje = () => new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD local
+const hoje = () => new Date().toLocaleDateString('en-CA');
 const t = (v: string) => v.trim() || null;
 const d = (v: string) => soDigitos(v) || null;
 
-// remove das opções as já escolhidas em outras linhas (o back tem UNIQUE)
 function disponiveis(opcoes: Opcao[] = [], usados: string[], atual: string) {
     return opcoes.filter((o) => String(o.id) === atual || !usados.includes(String(o.id)));
 }
 
+function doDetalheParaForm(d: AtletaDetalhe['data']): Form {
+    return {
+        nome: d.nome,
+        sexo: d.sexo,
+        data_nascimento: d.data_nascimento ?? '',
+        uf_nascimento: d.uf_nascimento ?? '',
+        estado_civil: d.estado_civil ?? '',
+        nome_mae: d.nome_mae ?? '',
+        nome_pai: d.nome_pai ?? '',
+        cuidados_especiais: d.cuidados_especiais ?? '',
+        telefone_1: d.telefone_1 ?? '',
+        telefone_2: d.telefone_2 ?? '',
+        email: d.email ?? '',
+        cpf: d.cpf,
+        nis: d.nis ?? '',
+        org_expedidor_documento: d.org_expedidor_documento ?? '',
+        uf_registro_documento: d.uf_registro_documento ?? '',
+        data_expedicao_documento: d.data_expedicao_documento ?? '',
+        responsavel: d.responsavel ?? '',
+        cpf_responsavel: d.cpf_responsavel ?? '',
+        endereco_cep: d.endereco_cep ?? '',
+        endereco_logradouro: d.endereco_logradouro ?? '',
+        endereco_numero: d.endereco_numero ?? '',
+        endereco_complemento: d.endereco_complemento ?? '',
+        endereco_bairro: d.endereco_bairro ?? '',
+        endereco_cidade: d.endereco_cidade ?? '',
+        endereco_uf: d.endereco_uf ?? '',
+        validade_termo_imagem: d.validade_termo_imagem ?? '',
+        data_emissao_atestado: d.data_emissao_atestado ?? '',
+        data_vencimento_atestado: d.data_vencimento_atestado ?? '',
+        data_admissao: d.data_admissao,
+        esta_ativo: d.esta_ativo ? 'true' : 'false',
+        motivo_inatividade: d.motivo_inatividade ?? '',
+    };
+}
+
+interface FormularioProps {
+    id?: string;
+    inicial?: AtletaDetalhe['data'];
+}
+
 export default function AtletaCadastroPage() {
+    const { id } = useParams();
+
+    const registro = useQuery({
+        queryKey: ["atletas", "detalhe", id],
+        queryFn: () => buscarAtleta(id!),
+        enabled: id !== undefined,
+        gcTime: 0,
+    });
+
+    if (id !== undefined && !registro.data) {
+        return <p className="carregando" role="status">Carregando...</p>;
+    }
+
+    return <Formulario id={id} inicial={registro.data?.data} />;
+}
+
+function Formulario({ id, inicial }: FormularioProps) {
     const navegar = useNavigate();
     const queryClient = useQueryClient();
+    const modo = useModoCadastro(id);
 
-    const [form, setForm] = useState<Form>(() => ({ ...FORM_INICIAL, data_admissao: hoje() }));
-    const defs = useListaRepetivel(() => ({ deficienciaId: '', possuiLaudo: false }));
-    const mods = useListaRepetivel(() => ({ modalidadeId: '', classe: '' }));
+    const [form, setForm] = useState<Form>(() =>
+        inicial ? doDetalheParaForm(inicial) : { ...FORM_INICIAL, data_admissao: hoje() }
+    );
+
+    const defsLista = useListaRepetivel(
+        () => ({ deficienciaId: '', possuiLaudo: false }),
+        inicial?.deficiencias.map((x) => ({
+            deficienciaId: String(x.deficiencia.id),
+            possuiLaudo: x.possui_laudo,
+        })),
+    );
+
+    const modsLista = useListaRepetivel(
+        () => ({ modalidadeId: '', classe: '' }),
+        inicial?.modalidades.map((x) => ({
+            modalidadeId: String(x.modalidade.id),
+            classe: x.classe ?? '',
+        })),
+    );
 
     const deficiencias = useDeficiencias();
     const modalidades = useModalidades();
 
-    // CEP: com 8 dígitos busca na base; se achar, preenche e trava o endereço
     const cepQuery = useCepBusca(soDigitos(form.endereco_cep));
     const achado = cepQuery.data?.data;
     const endereco = achado
@@ -66,14 +146,14 @@ export default function AtletaCadastroPage() {
         };
 
     const { mutate, isPending } = useMutation({
-        mutationFn: criarAtleta,
+        mutationFn: (dados: AtletaCadastro) =>
+            id ? atualizarAtleta(id, dados) : criarAtleta(dados),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["atletas"] });
             navegar('/listagem/atletas');
         },
     });
 
-    // id + valor + aoMudar de um campo do form
     function campo(nome: keyof Form) {
         return {
             id: nome,
@@ -118,25 +198,36 @@ export default function AtletaCadastroPage() {
             esta_ativo: ativo,
             motivo_inatividade: ativo ? null : t(form.motivo_inatividade),
             inativado_em: null,
-            deficiencias: defs.itens.map((i) => ({
+            deficiencias: defsLista.itens.map((i) => ({
                 deficiencia_id: Number(i.deficienciaId),
                 possui_laudo: i.possuiLaudo,
             })),
-            modalidades: mods.itens.map((i) => ({
+            modalidades: modsLista.itens.map((i) => ({
                 modalidade_id: Number(i.modalidadeId),
                 classe: t(i.classe),
             })),
         });
     }
 
-    const defsUsadas = defs.itens.map((i) => i.deficienciaId);
-    const modsUsadas = mods.itens.map((i) => i.modalidadeId);
+    const defsUsadas = defsLista.itens.map((i) => i.deficienciaId);
+    const modsUsadas = modsLista.itens.map((i) => i.modalidadeId);
+    const titulo = modo.existente ? 'Atleta' : 'Cadastro de Atleta';
 
     return <>
-        <title>Cadastro de Atleta</title>
+        <title>{titulo}</title>
 
+        <style>{`
+            .campo-sim .campo {
+                background-color: #dcfce7;
+            }
+            .campo-nao .campo {
+                background-color: #fee2e2;
+            }
+        `}</style>
+        
         <CadastroShell
-            titulo="Cadastro de Atleta"
+            titulo={titulo}
+            modo={modo}
             salvando={isPending}
             aoSalvar={salvar}
             aoVoltar={() => navegar('/listagem/atletas')}
@@ -154,7 +245,13 @@ export default function AtletaCadastroPage() {
 
             <CadastroSecao titulo="Situação">
                 <CampoTexto {...campo('data_admissao')} rotulo="Data de admissão" tipo="date" obrigatorio />
-                <CampoSelect {...campo('esta_ativo')} rotulo="Ativo" obrigatorio opcoes={SIM_NAO} />
+                <CampoSelect
+                    {...campo('esta_ativo')}
+                    rotulo="Ativo"
+                    obrigatorio
+                    opcoes={SIM_NAO}
+                    className={form.esta_ativo === 'true' ? 'campo-sim' : form.esta_ativo === 'false' ? 'campo-nao' : ''}
+                />
                 {form.esta_ativo === 'false' && (
                     <CampoTexto {...campo('motivo_inatividade')} rotulo="Motivo da inatividade" maxLength={100} />
                 )}
@@ -234,9 +331,9 @@ export default function AtletaCadastroPage() {
                 titulo="Deficiências"
                 rotuloAdicionar="Adicionar deficiência"
                 vazio="Nenhuma deficiência adicionada."
-                itens={defs.itens}
-                aoAdicionar={defs.adicionar}
-                aoRemover={defs.remover}
+                itens={defsLista.itens}
+                aoAdicionar={defsLista.adicionar}
+                aoRemover={defsLista.remover}
             >
                 {(item) => <>
                     <CampoCombo
@@ -246,14 +343,14 @@ export default function AtletaCadastroPage() {
                         valor={item.deficienciaId}
                         opcoes={disponiveis(deficiencias.data, defsUsadas, item.deficienciaId)}
                         carregando={deficiencias.isLoading}
-                        aoMudar={(v) => defs.atualizar(item.chave, { deficienciaId: v })}
+                        aoMudar={(v) => defsLista.atualizar(item.chave, { deficienciaId: v })}
                     />
                     <CampoCheck
                         id={`laudo-${item.chave}`}
                         rotulo="Laudo"
                         texto="Possui laudo"
                         marcado={item.possuiLaudo}
-                        aoMudar={(m) => defs.atualizar(item.chave, { possuiLaudo: m })}
+                        aoMudar={(m) => defsLista.atualizar(item.chave, { possuiLaudo: m })}
                     />
                 </>}
             </ListaRepetivel>
@@ -262,9 +359,9 @@ export default function AtletaCadastroPage() {
                 titulo="Modalidades"
                 rotuloAdicionar="Adicionar modalidade"
                 vazio="Nenhuma modalidade adicionada."
-                itens={mods.itens}
-                aoAdicionar={mods.adicionar}
-                aoRemover={mods.remover}
+                itens={modsLista.itens}
+                aoAdicionar={modsLista.adicionar}
+                aoRemover={modsLista.remover}
             >
                 {(item) => <>
                     <CampoCombo
@@ -274,14 +371,14 @@ export default function AtletaCadastroPage() {
                         valor={item.modalidadeId}
                         opcoes={disponiveis(modalidades.data, modsUsadas, item.modalidadeId)}
                         carregando={modalidades.isLoading}
-                        aoMudar={(v) => mods.atualizar(item.chave, { modalidadeId: v })}
+                        aoMudar={(v) => modsLista.atualizar(item.chave, { modalidadeId: v })}
                     />
                     <CampoTexto
                         id={`classe-${item.chave}`}
                         rotulo="Classe"
                         maxLength={100}
                         valor={item.classe}
-                        aoMudar={(v) => mods.atualizar(item.chave, { classe: v })}
+                        aoMudar={(v) => modsLista.atualizar(item.chave, { classe: v })}
                     />
                 </>}
             </ListaRepetivel>

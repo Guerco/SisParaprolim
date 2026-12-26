@@ -1,4 +1,5 @@
 import './LinhaTabela.css';
+import BotaoVisualizar from "../../cadastro/BotaoVisualizar";
 
 import type AtletaListagem from "../../../types/entidades/atleta/AtletaListagem";
 import {
@@ -60,6 +61,9 @@ export default function LinhaTabela({ atleta }: LinhaTabelaProps) {
                 <span className={`ativo ${atleta.esta_ativo ? 'sim' : 'nao'}`}>
                     {atletaFormatado.esta_ativo}
                 </span>
+            </td>
+            <td className="centro">
+                <BotaoVisualizar para={`/cadastro/atletas/${atleta.id}`} />
             </td>
         </tr>
     );

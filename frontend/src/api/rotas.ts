@@ -64,6 +64,8 @@ export const rotas = {
     atleta: {
         index: "/atletas",
         store: "/atletas",
+        show: (id: string) => `/atletas/${id}`,
+        update: (id: string) => `/atletas/${id}`,
     },
     tipoDeficiencia: {
         index: "/tipos-deficiencias",

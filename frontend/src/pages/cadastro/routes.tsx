@@ -8,6 +8,7 @@ import TipoDeficienciaCadastroPage from "./TipoDeficienciaCadastroPage";
 const CadastroRouter = () => (
     <Routes>
         <Route path="atletas" element={<AtletaCadastroPage />} />
+        <Route path="atletas/:id" element={<AtletaCadastroPage />} />
         <Route path="ceps" element={<CepCadastroPage />} />
         <Route path="ceps/:id" element={<CepCadastroPage />} />
         <Route path="deficiencias" element={<DeficienciaCadastroPage />} />
