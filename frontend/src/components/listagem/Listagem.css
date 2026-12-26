@@ -273,6 +273,18 @@
     text-align: center;
 }
 
+.coluna-acoes {
+    width: 72px;
+}
+
+.botao-icone {
+    --altura: 32px;
+
+    width: 36px;
+    padding: 0;
+    text-decoration: none;
+}
+
 /* 5. PAGINAÇÃO ============================================================= */
 
 .paginacao {

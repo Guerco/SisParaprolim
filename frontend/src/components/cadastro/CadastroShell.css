@@ -177,6 +177,44 @@
     color: #b42318;
 }
 
+/* MODO VISUALIZAÇÃO ------------------------------------------------- */
+.cadastro-campos {
+    display: contents; /* o fieldset não interfere na grade */
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.somente-leitura .cadastro-campos > * {
+    pointer-events: none; /* o clique sobe para o corpo e destaca o Editar */
+}
+
+/* desabilitado discreto: legível, só um pouco mais "apagado" */
+.somente-leitura .campo:disabled {
+    background-color: #eef2f6;
+    border-color: var(--borda);
+    color: var(--texto);
+    -webkit-text-fill-color: var(--texto);
+    opacity: 1;
+    cursor: default;
+}
+
+.botao-destaque {
+    animation: destacar 0.9s ease;
+}
+
+@keyframes destacar {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(249, 115, 22, 0);
+    }
+    30% {
+        border-color: var(--secundario);
+        box-shadow: 0 0 0 5px rgba(249, 115, 22, 0.4);
+        color: var(--secundario-hover);
+    }
+}
+
 @media (max-width: 600px) {
     .campo-duplo {
         grid-column: 1 / -1;

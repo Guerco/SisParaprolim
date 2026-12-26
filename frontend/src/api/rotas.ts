@@ -63,5 +63,7 @@ export const rotas = {
         index: "/tipos-deficiencias",
         store: "/tipos-deficiencias",
         opcoes: "/tipos-deficiencias/opcoes",
+        show: (id: string) => `/tipos-deficiencias/${id}`,
+        update: (id: string) => `/tipos-deficiencias/${id}`,
     },
 } as const;

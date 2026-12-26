@@ -12,6 +12,7 @@ const CadastroRouter = () => (
         <Route path="deficiencias" element={<DeficienciaCadastroPage />} />
         <Route path="modalidades" element={<ModalidadeCadastroPage />} />
         <Route path="tipos-deficiencias" element={<TipoDeficienciaCadastroPage />} />
+        <Route path="tipos-deficiencias/:id" element={<TipoDeficienciaCadastroPage />} />
     </Routes>
 );
 export default CadastroRouter;

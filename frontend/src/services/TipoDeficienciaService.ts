@@ -3,6 +3,7 @@ import { rotas, type ParamsTipoDeficienciaIndex } from "../api/rotas";
 import type PaginacaoResposta from "../types/PaginacaoResposta";
 import type TipoDeficienciaListagem from "../types/entidades/tipoDeficiencia/TipoDeficienciaListagem";
 import type TipoDeficienciaCadastro from "../types/entidades/tipoDeficiencia/TipoDeficienciaCadastro";
+import type TipoDeficienciaDetalhe from "../types/entidades/tipoDeficiencia/TipoDeficienciaDetalhe";
 import type Opcao from "../types/Opcao";
 
 export function listarTiposDeficiencias(params?: ParamsTipoDeficienciaIndex) {
@@ -18,4 +19,12 @@ export function criarTipoDeficiencia(dados: TipoDeficienciaCadastro) {
 
 export function listarOpcoesTiposDeficiencia() {
     return http.get<Opcao[]>(rotas.tipoDeficiencia.opcoes);
+}
+
+export function buscarTipoDeficiencia(id: string) {
+    return http.get<TipoDeficienciaDetalhe>(rotas.tipoDeficiencia.show(id));
+}
+
+export function atualizarTipoDeficiencia(id: string, dados: TipoDeficienciaCadastro) {
+    return http.put<unknown>(rotas.tipoDeficiencia.update(id), dados);
 }
