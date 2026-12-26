@@ -28,3 +28,7 @@ export function buscarDeficiencia(id: string) {
 export function atualizarDeficiencia(id: string, dados: DeficienciaCadastro) {
     return http.put<unknown>(rotas.deficiencia.update(id), dados);
 }
+
+export function excluirDeficiencia(id: number) {
+    return http.delete<void>(rotas.deficiencia.destroy(id));
+}
