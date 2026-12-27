@@ -23,6 +23,7 @@ export default function BotaoExcluir(
             queryClient.invalidateQueries({ queryKey: chaveLista });
         },
         onError: () => setAberto(false), // tratamento de erros entra na etapa própria
+        meta: { sucesso: 'Removido.' } 
     });
 
     return <>

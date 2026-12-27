@@ -10,7 +10,7 @@ export default function TipoDeficienciaListagemPage() {
 
     const { data, isFetching  } = useQuery({
         queryKey: ["tipos-deficiencias", aplicado],
-        queryFn: () => listarTiposDeficiencias(aplicado),
+        queryFn: ({ signal }) => listarTiposDeficiencias(aplicado, signal),
     });
 
     useTitulo("Listagem de Tipos de Deficiência");

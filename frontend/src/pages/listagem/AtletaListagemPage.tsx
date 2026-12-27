@@ -10,7 +10,7 @@ export default function AtletaListagemPage() {
 
     const { data, isLoading } = useQuery({
         queryKey: ["atletas", aplicado],
-        queryFn: () => listarAtletas(aplicado),
+        queryFn: ({ signal }) => listarAtletas(aplicado, signal),
     });
 
     useTitulo("Listagem de Atletas");

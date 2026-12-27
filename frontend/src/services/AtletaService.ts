@@ -5,10 +5,11 @@ import type AtletaListagem from "../types/entidades/atleta/AtletaListagem";
 import type AtletaCadastro from "../types/entidades/atleta/AtletaCadastro";
 import type AtletaDetalhe from "../types/entidades/atleta/AtletaDetalhe";
 
-export function listarAtletas(params?: ParamsAtletaIndex) {
+export function listarAtletas(params?: ParamsAtletaIndex, signal?: AbortSignal) {
     return http.get<PaginacaoResposta<AtletaListagem>>(
         rotas.atleta.index,
         params,
+        signal,
     );
 }
 

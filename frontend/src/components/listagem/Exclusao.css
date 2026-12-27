@@ -2,6 +2,7 @@
     width: min(420px, calc(100% - 24px));
     padding: 0;
     background-color: #fef2f2;
+    border: 0;
     border-radius: var(--raio-grande);
     color: #7f1d1d;
     box-shadow: 0 12px 32px rgba(127, 29, 29, 0.15);
@@ -37,17 +38,6 @@
     margin-top: 4px;
 }
 
-.modal-perigo .botao:not(.botao--perigo) {
-    border-color: #fca5a5;
-    color: #b42318;
-}
-
-.modal-perigo .botao:not(.botao--perigo):hover:not(:disabled) {
-    background-color: #fee2e2;
-    border-color: #f87171;
-    color: #7f1d1d;
-}
-
 .modal-perigo .modal-acoes .botao:first-child {
     border-color: var(--borda);
     color: var(--texto);
@@ -60,12 +50,10 @@
 }
 
 .modal-perigo .modal-acoes .botao:last-child {
-    border-color: #fca5a5;
     color: #b42318;
 }
 
 .modal-perigo .modal-acoes .botao:last-child:hover:not(:disabled) {
     background-color: #fee2e2;
-    border-color: #f87171;
     color: #7f1d1d;
 }

@@ -10,7 +10,7 @@ export default function CepListagemPage() {
 
     const { data, isLoading } = useQuery({
         queryKey: ["ceps", aplicado],
-        queryFn: () => listarCeps(aplicado),
+        queryFn: ({ signal }) => listarCeps(aplicado, signal),
     });
 
     useTitulo("Listagem de CEPs");

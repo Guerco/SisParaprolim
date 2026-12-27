@@ -167,6 +167,7 @@ function Formulario({ id, inicial }: FormularioProps) {
             queryClient.invalidateQueries({ queryKey: ["atletas"] });
             navegar('/listagem/atletas');
         },
+        meta: { sucesso: id ? 'Alterado.' : 'Cadastrado.' }
     });
 
     function campo(nome: keyof Form) {
@@ -294,7 +295,7 @@ function Formulario({ id, inicial }: FormularioProps) {
                     rotulo="Telefone 1"
                     tipo="tel"
                     mascara={mascaraTelefone}
-                    minLength={14}
+
                     valor={form.telefone_1}
                     aoMudar={aoMudarTelefone1}
                 />
@@ -303,7 +304,7 @@ function Formulario({ id, inicial }: FormularioProps) {
                     rotulo="Telefone 2"
                     tipo="tel"
                     mascara={mascaraTelefone}
-                    minLength={14}
+
                     valor={form.telefone_2}
                     aoMudar={(v) => setForm((f) => ({ ...f, telefone_2: v }))}
                     desabilitado={!temTelefone1}
@@ -312,9 +313,9 @@ function Formulario({ id, inicial }: FormularioProps) {
             </CadastroSecao>
 
             <CadastroSecao titulo="Documentos">
-                <CampoTexto {...campo('cpf')} rotulo="CPF" obrigatorio mascara={mascaraCpf} minLength={14} />
-                <CampoTexto {...campo('nis')} rotulo="NIS" mascara={mascaraNis} minLength={14} dica="Número do PIS/PASEP/NIT"/>
-                <CampoTexto {...campo('data_expedicao_documento')} rotulo="Data de expedição" tipo="date" dica="Conforme consta no documento de identidade"/>
+                <CampoTexto {...campo('cpf')} rotulo="CPF" obrigatorio mascara={mascaraCpf} />
+                <CampoTexto {...campo('nis')} rotulo="NIS" mascara={mascaraNis} dica="Número do PIS/PASEP/NIT" />
+                <CampoTexto {...campo('data_expedicao_documento')} rotulo="Data de expedição" tipo="date" dica="Conforme consta no documento de identidade" />
                 <CampoTexto {...campo('org_expedidor_documento')} rotulo="Órgão expedidor" maxLength={50} />
                 <CampoCombo {...campo('uf_registro_documento')} rotulo="UF do registro" opcoes={UFS} />
             </CadastroSecao>
@@ -331,7 +332,7 @@ function Formulario({ id, inicial }: FormularioProps) {
                     id="cpf_responsavel"
                     rotulo="CPF do responsável"
                     mascara={mascaraCpf}
-                    minLength={14}
+
                     valor={form.cpf_responsavel}
                     aoMudar={(v) => setForm((f) => ({ ...f, cpf_responsavel: v }))}
                     desabilitado={!temResponsavel}
@@ -343,7 +344,7 @@ function Formulario({ id, inicial }: FormularioProps) {
                     {...campo('endereco_cep')}
                     rotulo="CEP"
                     mascara={mascaraCep}
-                    minLength={9}
+
                     dica={
                         cepQuery.isFetching ? 'Buscando CEP...'
                             : cepQuery.isError ? 'CEP não encontrado. Preencha o endereço manualmente.'
@@ -391,7 +392,7 @@ function Formulario({ id, inicial }: FormularioProps) {
                     rotulo="Vencimento do atestado"
                     tipo="date"
                     valor={vencimentoAtestado}
-                    aoMudar={() => {}}
+                    aoMudar={() => { }}
                     desabilitado
                     dica="Vencimento 1 ano após a emissão"
                 />

@@ -10,7 +10,7 @@ export default function ModalidadeListagemPage() {
 
     const { data, isLoading } = useQuery({
         queryKey: ["modalidades", aplicado],
-        queryFn: () => listarModalidades(aplicado),
+        queryFn: ({ signal }) => listarModalidades(aplicado, signal),
     });
 
     useTitulo("Listagem de Modalidades");

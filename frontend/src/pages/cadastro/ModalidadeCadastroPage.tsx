@@ -49,6 +49,7 @@ function Formulario({ id, inicial }: FormularioProps) {
             queryClient.invalidateQueries({ queryKey: ["modalidades"] });
             navegar('/listagem/modalidades');
         },
+        meta: { sucesso: id ? 'Alterado.' : 'Cadastrado.' }
     });
 
     function salvar() {

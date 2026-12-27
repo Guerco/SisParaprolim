@@ -6,10 +6,11 @@ import type TipoDeficienciaCadastro from "../types/entidades/tipoDeficiencia/Tip
 import type TipoDeficienciaDetalhe from "../types/entidades/tipoDeficiencia/TipoDeficienciaDetalhe";
 import type Opcao from "../types/Opcao";
 
-export function listarTiposDeficiencias(params?: ParamsTipoDeficienciaIndex) {
+export function listarTiposDeficiencias(params?: ParamsTipoDeficienciaIndex, signal?: AbortSignal) {
     return http.get<PaginacaoResposta<TipoDeficienciaListagem>>(
         rotas.tipoDeficiencia.index,
         params,
+        signal
     );
 }
 

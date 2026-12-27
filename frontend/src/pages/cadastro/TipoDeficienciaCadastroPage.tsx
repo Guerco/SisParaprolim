@@ -50,6 +50,7 @@ function Formulario({ id, inicial }: FormularioProps) {
             queryClient.invalidateQueries({ queryKey: ["tipos-deficiencias"] });
             navegar('/listagem/tipos-deficiencias');
         },
+        meta: { sucesso: id ? 'Alterado.' : 'Cadastrado.' }
     });
 
     function salvar() {

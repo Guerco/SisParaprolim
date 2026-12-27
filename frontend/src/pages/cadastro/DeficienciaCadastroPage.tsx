@@ -63,6 +63,7 @@ function Formulario({ id, inicial }: FormularioProps) {
             queryClient.invalidateQueries({ queryKey: ["deficiencias"] });
             navegar('/listagem/deficiencias');
         },
+        meta: { sucesso: id ? 'Alterado.' : 'Cadastrado.' } 
     });
 
     function salvar() {

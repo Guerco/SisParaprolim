@@ -6,10 +6,11 @@ import type ModalidadeCadastro from "../types/entidades/modalidade/ModalidadeCad
 import type ModalidadeDetalhe from "../types/entidades/modalidade/ModalidadeDetalhe";
 import type Opcao from "../types/Opcao";
 
-export function listarModalidades(params?: ParamsModalidadeIndex) {
+export function listarModalidades(params?: ParamsModalidadeIndex, signal?: AbortSignal) {
     return http.get<PaginacaoResposta<ModalidadeListagem>>(
         rotas.modalidade.index,
         params,
+        signal
     );
 }
 

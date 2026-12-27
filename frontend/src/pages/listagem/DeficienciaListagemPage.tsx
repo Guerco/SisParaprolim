@@ -10,7 +10,7 @@ export default function DeficienciaListagemPage() {
 
     const { data, isLoading } = useQuery({
         queryKey: ["deficiencias", aplicado],
-        queryFn: () => listarDeficiencias(aplicado),
+        queryFn: ({ signal }) => listarDeficiencias(aplicado, signal),
     });
 
     useTitulo("Listagem de Deficiências");

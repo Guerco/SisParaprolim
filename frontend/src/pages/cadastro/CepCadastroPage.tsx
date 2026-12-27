@@ -64,6 +64,7 @@ function Formulario({ id, inicial }: FormularioProps) {
             queryClient.invalidateQueries({ queryKey: ["ceps"] });
             navegar('/listagem/ceps');
         },
+        meta: { sucesso: id ? 'Alterado.' : 'Cadastrado.' } 
     });
 
     function salvar() {

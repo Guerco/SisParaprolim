@@ -6,10 +6,11 @@ import type CepListagem from "../types/entidades/cep/CepListagem";
 import type CepBusca from "../types/entidades/cep/CepBusca";
 import type CepDetalhe from "../types/entidades/cep/CepDetalhe";
 
-export function listarCeps(params?: ParamsCepIndex) {
+export function listarCeps(params?: ParamsCepIndex, signal?: AbortSignal) {
     return http.get<PaginacaoResposta<CepListagem>>(
         rotas.cep.index,
         params,
+        signal,
     );
 }
 
@@ -17,8 +18,8 @@ export function criarCep(dados: CepCadastro) {
     return http.post<CepListagem>(rotas.cep.store, dados);
 }
 
-export function buscarCep(cep: string) {
-    return http.get<CepBusca>(rotas.cep.buscar(cep));
+export function buscarCep(cep: string, signal?: AbortSignal) {
+    return http.get<CepBusca>(rotas.cep.buscar(cep), undefined, signal);
 }
 
 export function buscarCepId(id: string) {

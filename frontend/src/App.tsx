@@ -1,12 +1,13 @@
 import AppRouter from "./pages/routes";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-
+import { QueryClientProvider } from "@tanstack/react-query";
+import { queryClient } from "./api/queryClient";
+import Notificacoes from "./notificacoes/Notificacoes";
 
 function App() {
-  const queryClient = new QueryClient();
-  return <QueryClientProvider client={queryClient}>
-    <AppRouter />;
-  </QueryClientProvider>
+	return <QueryClientProvider client={queryClient}>
+		<AppRouter />;
+		<Notificacoes />
+	</QueryClientProvider>
 }
 
 export default App
