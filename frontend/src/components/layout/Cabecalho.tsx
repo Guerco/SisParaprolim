@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import LogoLink from './LogoLink';
 import MenuLateral from './MenuLateral';
 
@@ -43,12 +44,17 @@ export default function Cabecalho() {
             </button>
         </header>
 
-        <div
-            className={`menu-fundo${menuAberto ? ' aberto' : ''}`}
-            aria-hidden="true"
-            onClick={fecharMenu}
-        />
+        {createPortal(
+            <>
+                <div
+                    className={`menu-fundo${menuAberto ? ' aberto' : ''}`}
+                    aria-hidden="true"
+                    onClick={fecharMenu}
+                />
 
-        <MenuLateral aberto={menuAberto} aoFechar={fecharMenu} />
+                <MenuLateral aberto={menuAberto} aoFechar={fecharMenu} />
+            </>,
+            document.body
+        )}
     </>;
 }

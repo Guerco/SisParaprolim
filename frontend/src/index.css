@@ -89,6 +89,7 @@ body {
     flex-direction: column;
     min-height: 0;
     padding: 20px;
+    padding-bottom: 68px; /* 48 do rodapé fixo + 20 do padding normal */
 }
 
 /* Cartão: moldura que envolve o conteúdo de cada página */

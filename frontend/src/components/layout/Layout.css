@@ -208,6 +208,11 @@
 /* RODAPÉ =================================================================== */
 
 .rodape {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
     display: flex;
     flex: 0 0 auto;
     align-items: center;
