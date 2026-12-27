@@ -4,9 +4,10 @@ interface CampoCheckProps {
     texto: string;
     marcado: boolean;
     aoMudar: (marcado: boolean) => void;
+    dica?: string;
 }
 
-export default function CampoCheck({ id, rotulo, texto, marcado, aoMudar }: CampoCheckProps) {
+export default function CampoCheck({ id, rotulo, texto, marcado, aoMudar, dica }: CampoCheckProps) {
     return <div className="filtro">
         <span className="rotulo">{rotulo}</span>
         <label className="opcao" htmlFor={id}>
@@ -18,5 +19,6 @@ export default function CampoCheck({ id, rotulo, texto, marcado, aoMudar }: Camp
             />
             {texto}
         </label>
+        {dica && <small className="dica" role="status">{dica}</small>}
     </div>;
 }

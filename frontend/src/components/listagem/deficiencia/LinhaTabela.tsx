@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { excluirDeficiencia } from "../../../services/DeficienciaService";
 import type DeficienciaListagem from "../../../types/entidades/deficiencia/DeficienciaListagem";
 import BotaoVisualizar from "../../cadastro/BotaoVisualizar";
@@ -10,7 +11,19 @@ interface LinhaTabelaProps {
 export default function LinhaTabela(
     { deficiencia }: LinhaTabelaProps
 ) {
-    return <tr data-id={deficiencia.id}>
+    const linhaRef = useRef<HTMLTableRowElement>(null);
+            
+    function abrirVisualizacao() {
+        const link = linhaRef.current?.querySelector<HTMLAnchorElement>('a.botao-icone');
+        link?.click();
+    }
+
+    return <tr
+        ref={linhaRef}
+        data-id={deficiencia.id}
+        title="Clique duas vezes para abrir"
+        onDoubleClick={abrirVisualizacao}
+    >
         <td><b>{deficiencia.id}</b></td>
         <td>{deficiencia.cid_10}</td>
         <td>{deficiencia.descricao_deficiencia}</td>

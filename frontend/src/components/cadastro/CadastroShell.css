@@ -204,6 +204,18 @@
     animation: destacar 0.9s ease;
 }
 
+.cadastro-obrigatorios {
+    margin-right: auto;
+    align-self: center;
+    color: var(--texto-suave);
+    font-size: 12px;
+}
+
+.cadastro-obrigatorios .asterisco {
+    color: #e63946;
+    font-weight: 700;
+}
+
 @keyframes destacar {
     0%, 100% {
         box-shadow: 0 0 0 0 rgba(249, 115, 22, 0);

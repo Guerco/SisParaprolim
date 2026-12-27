@@ -36,6 +36,10 @@ export default function CadastroShell(
         </div>
 
         <div className="cadastro-acoes">
+            <span className="cadastro-obrigatorios">
+                Campos marcados com <span className="asterisco">*</span> são obrigatórios
+            </span>
+
             <button type="button" className="botao botao--secundario" onClick={aoVoltar}>
                 Voltar
             </button>
@@ -43,7 +47,7 @@ export default function CadastroShell(
             {modo?.existente && (
                 <button
                     type="button"
-                    className={`botao${destaque ? ' botao-destaque' : ''}`}
+                    className={`botao botao--primario${destaque ? ' botao-destaque' : ''}`}
                     disabled={modo.editando}
                     onClick={modo.editar}
                     onAnimationEnd={() => setDestaque(false)}

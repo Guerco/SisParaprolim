@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { excluirModalidade } from "../../../services/ModalidadeService";
 import type ModalidadeListagem from "../../../types/entidades/modalidade/ModalidadeListagem";
 import BotaoVisualizar from "../../cadastro/BotaoVisualizar";
@@ -10,7 +11,19 @@ interface LinhaTabelaProps {
 export default function LinhaTabela(
     { modalidade }: LinhaTabelaProps
 ) {
-    return <tr data-id={modalidade.id}>
+    const linhaRef = useRef<HTMLTableRowElement>(null);
+        
+    function abrirVisualizacao() {
+        const link = linhaRef.current?.querySelector<HTMLAnchorElement>('a.botao-icone');
+        link?.click();
+    }
+
+    return <tr
+        ref={linhaRef}
+        data-id={modalidade.id}
+        title="Clique duas vezes para abrir"
+        onDoubleClick={abrirVisualizacao}
+    >
         <td><b>{modalidade.id}</b></td>
         <td>{modalidade.nome}</td>
         <td className="centro">

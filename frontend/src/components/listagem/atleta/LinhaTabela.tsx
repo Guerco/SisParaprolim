@@ -1,5 +1,6 @@
 import './LinhaTabela.css';
 import BotaoVisualizar from "../../cadastro/BotaoVisualizar";
+import { useRef } from 'react';
 
 import type AtletaListagem from "../../../types/entidades/atleta/AtletaListagem";
 import {
@@ -22,6 +23,13 @@ interface LinhaTabelaProps {
 }
 
 export default function LinhaTabela({ atleta }: LinhaTabelaProps) {
+    const linhaRef = useRef<HTMLTableRowElement>(null);
+
+    function abrirVisualizacao() {
+        const link = linhaRef.current?.querySelector<HTMLAnchorElement>('a.botao-icone');
+        link?.click();
+    }
+    
     function formatarDados(atleta: AtletaListagem) {
         return {
             id: atleta.id,
@@ -41,7 +49,12 @@ export default function LinhaTabela({ atleta }: LinhaTabelaProps) {
     const situacao = situacaoVencimento(atleta.data_vencimento_atestado);
 
     return (
-        <tr data-id={atletaFormatado.id}>
+        <tr
+            ref={linhaRef}
+            data-id={atletaFormatado.id}
+            title="Clique duas vezes para abrir"
+            onDoubleClick={abrirVisualizacao}
+        >
             <td><b>{atletaFormatado.num_cad}</b></td>
             <td>{atletaFormatado.nome}</td>
             <td>{atletaFormatado.cpf}</td>

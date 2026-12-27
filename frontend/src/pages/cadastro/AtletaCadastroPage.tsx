@@ -35,7 +35,7 @@ const FORM_INICIAL = {
     responsavel: '', cpf_responsavel: '',
     endereco_cep: '', endereco_logradouro: '', endereco_numero: '',
     endereco_complemento: '', endereco_bairro: '', endereco_cidade: '', endereco_uf: '',
-    validade_termo_imagem: '', data_emissao_atestado: '', data_vencimento_atestado: '',
+    validade_termo_imagem: '', data_emissao_atestado: '',
     data_admissao: '', esta_ativo: 'true', motivo_inatividade: '',
 };
 type Form = typeof FORM_INICIAL;
@@ -46,6 +46,17 @@ const d = (v: string) => soDigitos(v) || null;
 
 function disponiveis(opcoes: Opcao[] = [], usados: string[], atual: string) {
     return opcoes.filter((o) => String(o.id) === atual || !usados.includes(String(o.id)));
+}
+
+function calcularVencimento(emissao: string): string {
+    if (!emissao) return '';
+    const [ano, mes, dia] = emissao.split('-').map(Number);
+    if (!ano || !mes || !dia) return '';
+    const dt = new Date(ano + 1, mes - 1, dia);
+    const y = dt.getFullYear();
+    const m = String(dt.getMonth() + 1).padStart(2, '0');
+    const dd = String(dt.getDate()).padStart(2, '0');
+    return `${y}-${m}-${dd}`;
 }
 
 function doDetalheParaForm(d: AtletaDetalhe['data']): Form {
@@ -77,7 +88,6 @@ function doDetalheParaForm(d: AtletaDetalhe['data']): Form {
         endereco_uf: d.endereco_uf ?? '',
         validade_termo_imagem: d.validade_termo_imagem ?? '',
         data_emissao_atestado: d.data_emissao_atestado ?? '',
-        data_vencimento_atestado: d.data_vencimento_atestado ?? '',
         data_admissao: d.data_admissao,
         esta_ativo: d.esta_ativo ? 'true' : 'false',
         motivo_inatividade: d.motivo_inatividade ?? '',
@@ -145,6 +155,11 @@ function Formulario({ id, inicial }: FormularioProps) {
             uf: form.endereco_uf,
         };
 
+    const vencimentoAtestado = calcularVencimento(form.data_emissao_atestado);
+
+    const temResponsavel = form.responsavel.trim() !== '';
+    const temTelefone1 = form.telefone_1.trim() !== '';
+
     const { mutate, isPending } = useMutation({
         mutationFn: (dados: AtletaCadastro) =>
             id ? atualizarAtleta(id, dados) : criarAtleta(dados),
@@ -162,6 +177,22 @@ function Formulario({ id, inicial }: FormularioProps) {
         };
     }
 
+    function aoMudarResponsavel(v: string) {
+        setForm((f) => ({
+            ...f,
+            responsavel: v,
+            cpf_responsavel: v.trim() === '' ? '' : f.cpf_responsavel,
+        }));
+    }
+
+    function aoMudarTelefone1(v: string) {
+        setForm((f) => ({
+            ...f,
+            telefone_1: v,
+            telefone_2: v.trim() === '' ? '' : f.telefone_2,
+        }));
+    }
+
     function salvar() {
         const ativo = form.esta_ativo === 'true';
 
@@ -173,7 +204,7 @@ function Formulario({ id, inicial }: FormularioProps) {
             estado_civil: t(form.estado_civil),
             data_admissao: form.data_admissao,
             telefone_1: d(form.telefone_1),
-            telefone_2: d(form.telefone_2),
+            telefone_2: temTelefone1 ? d(form.telefone_2) : null,
             email: t(form.email),
             nis: d(form.nis),
             cpf: soDigitos(form.cpf),
@@ -183,7 +214,7 @@ function Formulario({ id, inicial }: FormularioProps) {
             nome_mae: t(form.nome_mae),
             nome_pai: t(form.nome_pai),
             responsavel: t(form.responsavel),
-            cpf_responsavel: d(form.cpf_responsavel),
+            cpf_responsavel: temResponsavel ? d(form.cpf_responsavel) : null,
             endereco_cep: d(form.endereco_cep),
             endereco_logradouro: t(endereco.logradouro),
             endereco_numero: t(form.endereco_numero),
@@ -193,7 +224,7 @@ function Formulario({ id, inicial }: FormularioProps) {
             endereco_uf: t(endereco.uf),
             validade_termo_imagem: t(form.validade_termo_imagem),
             data_emissao_atestado: t(form.data_emissao_atestado),
-            data_vencimento_atestado: t(form.data_vencimento_atestado),
+            data_vencimento_atestado: vencimentoAtestado || null,
             cuidados_especiais: t(form.cuidados_especiais),
             esta_ativo: ativo,
             motivo_inatividade: ativo ? null : t(form.motivo_inatividade),
@@ -224,7 +255,7 @@ function Formulario({ id, inicial }: FormularioProps) {
                 background-color: #fee2e2;
             }
         `}</style>
-        
+
         <CadastroShell
             titulo={titulo}
             modo={modo}
@@ -258,22 +289,53 @@ function Formulario({ id, inicial }: FormularioProps) {
             </CadastroSecao>
 
             <CadastroSecao titulo="Contato">
-                <CampoTexto {...campo('telefone_1')} rotulo="Telefone 1" tipo="tel" mascara={mascaraTelefone} minLength={14} />
-                <CampoTexto {...campo('telefone_2')} rotulo="Telefone 2" tipo="tel" mascara={mascaraTelefone} minLength={14} />
+                <CampoTexto
+                    id="telefone_1"
+                    rotulo="Telefone 1"
+                    tipo="tel"
+                    mascara={mascaraTelefone}
+                    minLength={14}
+                    valor={form.telefone_1}
+                    aoMudar={aoMudarTelefone1}
+                />
+                <CampoTexto
+                    id="telefone_2"
+                    rotulo="Telefone 2"
+                    tipo="tel"
+                    mascara={mascaraTelefone}
+                    minLength={14}
+                    valor={form.telefone_2}
+                    aoMudar={(v) => setForm((f) => ({ ...f, telefone_2: v }))}
+                    desabilitado={!temTelefone1}
+                />
                 <CampoTexto {...campo('email')} rotulo="E-mail" tipo="email" maxLength={100} />
             </CadastroSecao>
 
             <CadastroSecao titulo="Documentos">
                 <CampoTexto {...campo('cpf')} rotulo="CPF" obrigatorio mascara={mascaraCpf} minLength={14} />
-                <CampoTexto {...campo('nis')} rotulo="NIS" mascara={mascaraNis} minLength={14} />
-                <CampoTexto {...campo('data_expedicao_documento')} rotulo="Data de expedição" tipo="date" />
+                <CampoTexto {...campo('nis')} rotulo="NIS" mascara={mascaraNis} minLength={14} dica="Número do PIS/PASEP/NIT"/>
+                <CampoTexto {...campo('data_expedicao_documento')} rotulo="Data de expedição" tipo="date" dica="Conforme consta no documento de identidade"/>
                 <CampoTexto {...campo('org_expedidor_documento')} rotulo="Órgão expedidor" maxLength={50} />
                 <CampoCombo {...campo('uf_registro_documento')} rotulo="UF do registro" opcoes={UFS} />
             </CadastroSecao>
 
             <CadastroSecao titulo="Responsável">
-                <CampoTexto {...campo('responsavel')} rotulo="Nome do responsável" maxLength={20} />
-                <CampoTexto {...campo('cpf_responsavel')} rotulo="CPF do responsável" mascara={mascaraCpf} minLength={14} />
+                <CampoTexto
+                    id="responsavel"
+                    rotulo="Nome do responsável"
+                    maxLength={20}
+                    valor={form.responsavel}
+                    aoMudar={aoMudarResponsavel}
+                />
+                <CampoTexto
+                    id="cpf_responsavel"
+                    rotulo="CPF do responsável"
+                    mascara={mascaraCpf}
+                    minLength={14}
+                    valor={form.cpf_responsavel}
+                    aoMudar={(v) => setForm((f) => ({ ...f, cpf_responsavel: v }))}
+                    desabilitado={!temResponsavel}
+                />
             </CadastroSecao>
 
             <CadastroSecao titulo="Endereço">
@@ -324,7 +386,15 @@ function Formulario({ id, inicial }: FormularioProps) {
             <CadastroSecao titulo="Atestado e termo de imagem">
                 <CampoTexto {...campo('validade_termo_imagem')} rotulo="Validade do termo de imagem" tipo="date" />
                 <CampoTexto {...campo('data_emissao_atestado')} rotulo="Emissão do atestado" tipo="date" />
-                <CampoTexto {...campo('data_vencimento_atestado')} rotulo="Vencimento do atestado" tipo="date" />
+                <CampoTexto
+                    id="data_vencimento_atestado"
+                    rotulo="Vencimento do atestado"
+                    tipo="date"
+                    valor={vencimentoAtestado}
+                    aoMudar={() => {}}
+                    desabilitado
+                    dica="Vencimento 1 ano após a emissão"
+                />
             </CadastroSecao>
 
             <ListaRepetivel
