@@ -86,5 +86,9 @@ export const rotas = {
     },
     user: {
         index: "/users",
+        store: "/users",
+        show: (id: string) => `/users/${id}`,
+        update: (id: string) => `/users/${id}`,
+        destroy: (id: number) => `/users/${id}`,
     },
 } as const;

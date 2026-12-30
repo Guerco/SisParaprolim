@@ -4,6 +4,7 @@ import CepCadastroPage from "./CepCadastroPage";
 import DeficienciaCadastroPage from "./DeficienciaCadastroPage";
 import ModalidadeCadastroPage from "./ModalidadeCadastroPage";
 import TipoDeficienciaCadastroPage from "./TipoDeficienciaCadastroPage";
+import UserCadastroPage from "./UserCadastroPage";
 
 const CadastroRouter = () => (
     <Routes>
@@ -17,6 +18,8 @@ const CadastroRouter = () => (
         <Route path="modalidades/:id" element={<ModalidadeCadastroPage />} />
         <Route path="tipos-deficiencias" element={<TipoDeficienciaCadastroPage />} />
         <Route path="tipos-deficiencias/:id" element={<TipoDeficienciaCadastroPage />} />
+        <Route path="users" element={<UserCadastroPage />} />
+        <Route path="users/:id" element={<UserCadastroPage />} />
     </Routes>
 );
 export default CadastroRouter;

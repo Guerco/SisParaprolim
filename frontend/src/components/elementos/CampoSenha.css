@@ -1,0 +1,30 @@
+.campo-senha {
+    position: relative;
+    display: flex;
+    min-width: 0;
+}
+
+.campo-senha .campo {
+    width: 100%;
+    padding-right: 42px; /* espaço pro botão */
+}
+
+.campo-senha-olho {
+    --altura: 30px;
+
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    transform: translateY(-50%);
+    width: 30px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: var(--texto-suave);
+}
+
+.campo-senha-olho:hover:not(:disabled) {
+    background-color: var(--hover-botao);
+    border: none;
+    color: var(--texto-realce);
+}
