@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\CepController;
 use App\Http\Controllers\Api\DeficienciaController;
 use App\Http\Controllers\Api\ModalidadeController;
 use App\Http\Controllers\Api\TipoDeficienciaController;
+use App\Http\Controllers\Api\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -46,5 +47,11 @@ Route::apiResource('deficiencias', DeficienciaController::class)->except([
 Route::apiResource('atletas', AtletaController::class)->except([
     'create', 
     // 'show', 
+    'edit',
+]);
+
+Route::apiResource('users', UserController::class)->except([
+    'create',
+    // 'show',
     'edit',
 ]);
