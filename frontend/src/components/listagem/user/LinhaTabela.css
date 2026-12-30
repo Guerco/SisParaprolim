@@ -1,0 +1,25 @@
+.role {
+    display: inline-block;
+    padding: 3px 10px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.role--professor {
+    background-color: #dcfce7;
+    border-color: #86d3a3;
+    color: #14532d;
+}
+
+.role--cadastro {
+    background-color: #fff8d6;
+    border-color: #f0dc7a;
+    color: #8a6d00;
+}
+
+.role--admin {
+    background-color: #fee2e2;
+    border-color: #f4a887;
+    color: #7f1d1d;
+}

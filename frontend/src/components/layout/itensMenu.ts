@@ -11,6 +11,7 @@ export const ITENS_MENU: ItemMenu[] = [
             { descricao: 'Deficiências', rota: '/listagem/deficiencias' },
             { descricao: 'Tipos de Deficiência', rota: '/listagem/tipos-deficiencias' },
             { descricao: 'CEPs', rota: '/listagem/ceps' },
+            { descricao: 'Usuários', rota: '/listagem/users' },
         ],
     },
     {

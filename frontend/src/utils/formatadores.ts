@@ -63,3 +63,13 @@ export function mascararCep(valor: string): string {
 export function apenasNumeros(valor: string): string {
     return valor.replace(/\D/g, '');
 }
+
+const ROLES: Record<string, string> = {
+    admin: 'Administrador',
+    professor: 'Professor',
+    cadastro: 'Cadastro',
+};
+
+export function formatarRole(role: string): string {
+    return ROLES[role] ?? role;
+}

@@ -38,6 +38,11 @@ export interface ParamsTipoDeficienciaIndex extends ParamsQueryBase {
     ordenar_por?: "id" | "tipo" | "descricao";
 }
 
+export interface ParamsUserIndex extends ParamsQueryBase {
+    ordenar_por?: "id" | "name" | "user" | "email" | "role";
+    role?: "admin" | "professor" | "cadastro";
+}
+
 // ─── Rotas (só caminho literal) ────────────────────────────────────
 export const rotas = {
     modalidade: {
@@ -78,5 +83,8 @@ export const rotas = {
         show: (id: string) => `/tipos-deficiencias/${id}`,
         update: (id: string) => `/tipos-deficiencias/${id}`,
         destroy: (id: number) => `/tipos-deficiencias/${id}`,
+    },
+    user: {
+        index: "/users",
     },
 } as const;
