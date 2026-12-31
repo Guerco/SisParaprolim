@@ -3,7 +3,7 @@ import { excluirModalidade } from "../../../services/ModalidadeService";
 import type ModalidadeListagem from "../../../types/entidades/modalidade/ModalidadeListagem";
 import BotaoVisualizar from "../../cadastro/BotaoVisualizar";
 import BotaoExcluir from "../BotaoExcluir";
-import Acesso from "../../../auth/acesso";
+import Acesso from "../../../auth/Acesso";
 
 interface LinhaTabelaProps {
     modalidade: ModalidadeListagem;

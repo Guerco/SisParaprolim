@@ -3,7 +3,7 @@ import { excluirTipoDeficiencia } from "../../../services/TipoDeficienciaService
 import type TipoDeficienciaListagem from "../../../types/entidades/tipoDeficiencia/TipoDeficienciaListagem";
 import BotaoVisualizar from "../../cadastro/BotaoVisualizar";
 import BotaoExcluir from "../BotaoExcluir";
-import Acesso from "../../../auth/acesso";
+import Acesso from "../../../auth/Acesso";
 
 interface LinhaTabelaProps {
     tipoDeficiencia: TipoDeficienciaListagem;

@@ -4,7 +4,7 @@ import type CepListagem from "../../../types/entidades/cep/CepListagem";
 import { formatarCEP } from "../../../utils/formatadores";
 import BotaoVisualizar from "../../cadastro/BotaoVisualizar";
 import BotaoExcluir from "../BotaoExcluir";
-import Acesso from "../../../auth/acesso";
+import Acesso from "../../../auth/Acesso";
 
 interface LinhaTabelaProps {
     cep: CepListagem;

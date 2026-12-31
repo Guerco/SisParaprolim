@@ -12,7 +12,7 @@ import {
 import BotaoExcluir from '../BotaoExcluir';
 import { excluirAtleta } from '../../../services/AtletaService';
 import { usePode } from '../../../auth/usePode';
-import Acesso from '../../../auth/acesso';
+import Acesso from '../../../auth/Acesso';
 
 const TITULO_VENCIMENTO = {
     vencido: "Atestado vencido",
