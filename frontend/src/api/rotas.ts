@@ -33,6 +33,7 @@ export interface ParamsAtletaIndex extends ParamsQueryBase {
     data_vencimento_atestado_menor_que?: string;
     data_vencimento_atestado_inclusive?: boolean;
     modalidade_id?: number;
+    deficiencia_id?: number;
 }
 
 export interface ParamsTipoDeficienciaIndex extends ParamsQueryBase {

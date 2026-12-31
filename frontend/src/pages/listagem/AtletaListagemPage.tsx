@@ -29,6 +29,11 @@ function paramsDaUrl(searchParams: URLSearchParams): ParamsAtletaIndex {
         params.modalidade_id = Number(modalidade);
     }
 
+    const deficiencia = searchParams.get("deficiencia_id");
+    if (deficiencia && !Number.isNaN(Number(deficiencia))) {
+        params.deficiencia_id = Number(deficiencia);
+    }
+
     return params;
 }
 

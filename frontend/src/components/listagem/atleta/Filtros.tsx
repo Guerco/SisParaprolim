@@ -14,6 +14,10 @@ interface FiltrosProps {
     aoMudarModalidade: (v: string) => void;
     opcoesModalidades?: Opcao[];
     carregandoModalidades?: boolean;
+    valorDeficiencia: string;
+    aoMudarDeficiencia: (v: string) => void;
+    opcoesDeficiencias?: Opcao[];
+    carregandoDeficiencias?: boolean;
     aoAplicar: () => void;
     aoLimpar: () => void;
 }
@@ -31,6 +35,10 @@ export default function Filtros(
         aoMudarModalidade,
         opcoesModalidades = [],
         carregandoModalidades = false,
+        valorDeficiencia,
+        aoMudarDeficiencia,
+        opcoesDeficiencias = [],
+        carregandoDeficiencias = false,
         aoAplicar,
         aoLimpar
     }: FiltrosProps
@@ -78,6 +86,23 @@ export default function Filtros(
             >
                 <option value="">{carregandoModalidades ? 'Carregando...' : '—'}</option>
                 {opcoesModalidades.map((o) => (
+                    <option key={o.id} value={o.id}>{o.rotulo}</option>
+                ))}
+            </select>
+        </div>
+
+        <div className="filtro">
+            <label className="rotulo" htmlFor="filtro-deficiencia">Deficiência</label>
+            <select
+                className="campo"
+                id="filtro-deficiencia"
+                name="deficiencia_id"
+                value={valorDeficiencia}
+                disabled={carregandoDeficiencias}
+                onChange={(e) => aoMudarDeficiencia(e.target.value)}
+            >
+                <option value="">{carregandoDeficiencias ? 'Carregando...' : '—'}</option>
+                {opcoesDeficiencias.map((o) => (
                     <option key={o.id} value={o.id}>{o.rotulo}</option>
                 ))}
             </select>

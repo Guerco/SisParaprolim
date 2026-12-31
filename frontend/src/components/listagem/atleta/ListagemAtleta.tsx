@@ -15,6 +15,7 @@ import { listarTodosAtletas } from '../../../services/AtletaService';
 import CabecalhoPagina from '../../layout/CabecalhoPagina';
 import { usePode } from '../../../auth/usePode';
 import { useModalidades } from '../../../hooks/UseModalidades';
+import { useDeficiencias } from '../../../hooks/UseDeficiencias';
 
 const PLACEHOLDER_BUSCA = "Buscar por Nome, CPF ou Número Cadastro";
 const OPCOES_ORDENACAO = [
@@ -45,6 +46,7 @@ export default function ListagemAtleta(
     }
 
     const { data: opcoesModalidades, isLoading: carregandoModalidades } = useModalidades();
+    const { data: opcoesDeficiencias, isLoading: carregandoDeficiencias } = useDeficiencias();
 
     type CampoOrdenacao = NonNullable<ParamsAtletaIndex["ordenar_por"]>;
 
@@ -89,6 +91,10 @@ export default function ListagemAtleta(
         aplicado.modalidade_id === undefined ? '' : String(aplicado.modalidade_id)
     );
 
+    const [esbocoDeficiencia, setEsbocoDeficiencia] = useState(
+        aplicado.deficiencia_id === undefined ? '' : String(aplicado.deficiencia_id)
+    );
+
     function aplicarFiltros() {
         aoAplicar({
             ...aplicado,
@@ -99,6 +105,7 @@ export default function ListagemAtleta(
             data_vencimento_atestado_menor_que: esbocoExpirado ? 'data_atual' : undefined,
             data_vencimento_atestado_inclusive: esbocoExpirado ? true : undefined,
             modalidade_id: esbocoModalidade ? Number(esbocoModalidade) : undefined,
+            deficiencia_id: esbocoDeficiencia ? Number(esbocoDeficiencia) : undefined,
             page: 1,
         });
         setFiltrosAbertos(false);
@@ -109,6 +116,7 @@ export default function ListagemAtleta(
         setEsbocoSexo('');
         setEsbocoExpirado(false);
         setEsbocoModalidade('');
+        setEsbocoDeficiencia('');
     }
 
     function aoMudarPagina(pagina: number) {
@@ -185,6 +193,10 @@ export default function ListagemAtleta(
                     aoMudarModalidade={setEsbocoModalidade}
                     opcoesModalidades={opcoesModalidades}
                     carregandoModalidades={carregandoModalidades}
+                    valorDeficiencia={esbocoDeficiencia}
+                    aoMudarDeficiencia={setEsbocoDeficiencia}
+                    opcoesDeficiencias={opcoesDeficiencias}
+                    carregandoDeficiencias={carregandoDeficiencias}
                     aoAplicar={aplicarFiltros}
                     aoLimpar={limparFiltros}
                 />
