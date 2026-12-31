@@ -1,6 +1,7 @@
 import { MutationCache, QueryCache, QueryClient } from "@tanstack/react-query";
 import ErroApi from "./ErroApi";
 import { limparErros, notificar } from "../notificacoes/store";
+import { assinarSessao, obterSessao } from "../auth/sessao";
 
 function tratarErro(erro: unknown) {
     // cancelamento não é erro
@@ -47,4 +48,8 @@ export const queryClient = new QueryClient({
                     : tentativas < 1,
         },
     },
+});
+
+assinarSessao(() => {
+    if (!obterSessao()) queryClient.clear();
 });

@@ -63,6 +63,24 @@
     outline-offset: 2px;
 }
 
+.cabecalho-direita {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.cabecalho-ola {
+    display: none; /* só em telas grandes */
+    font-size: 15px;
+    font-weight: 600;
+}
+
+@media (min-width: 900px) {
+    .cabecalho-ola {
+        display: block;
+    }
+}
+
 /* MENU LATERAL ============================================================= */
 
 .menu-fundo {
@@ -116,6 +134,80 @@
     height: 60px;
     margin-bottom: 12px;
     border-bottom: 2px solid var(--destaque);
+}
+
+/* BLOCO DO USUÁRIO -------------------------------------------------- */
+.menu-usuario {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 4px 14px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.menu-usuario-info {
+    min-width: 0;
+}
+
+.menu-ola {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* Selo do perfil: vazado, com a cor da borda e do texto por perfil */
+.selo-perfil {
+    --cor: rgba(255, 255, 255, 0.7);
+
+    display: inline-block;
+    padding: 1px 8px;
+    border: 1px solid var(--cor);
+    border-radius: 6px;
+    color: var(--cor);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.selo-perfil--admin {
+    --cor: #f4a887;
+}
+
+.selo-perfil--cadastro {
+    --cor: #f0dc7a;
+}
+
+.selo-perfil--professor {
+    --cor: #86d3a3;
+}
+
+.botao-sair {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: var(--raio);
+    color: rgba(255, 255, 255, 0.85);
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.botao-sair:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.botao-sair:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
 }
 
 .menu-itens {

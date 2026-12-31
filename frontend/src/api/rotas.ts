@@ -91,4 +91,8 @@ export const rotas = {
         update: (id: string) => `/users/${id}`,
         destroy: (id: number) => `/users/${id}`,
     },
+    auth: {
+        login: "/login",
+        logout: "/logout",
+    },
 } as const;
