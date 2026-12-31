@@ -16,6 +16,7 @@ import CabecalhoPagina from '../../layout/CabecalhoPagina';
 import { usePode } from '../../../auth/usePode';
 import { useModalidades } from '../../../hooks/UseModalidades';
 import { useDeficiencias } from '../../../hooks/UseDeficiencias';
+import ModalImportar from '../ModalImportar';
 
 const PLACEHOLDER_BUSCA = "Buscar por Nome, CPF ou Número Cadastro";
 const OPCOES_ORDENACAO = [
@@ -133,6 +134,7 @@ export default function ListagemAtleta(
     const [tituloRelatorio, setTituloRelatorio] = useState('Relatório de Atletas');
     const [nomeModalidadeExport, setNomeModalidadeExport] = useState<string | undefined>(undefined);
     const [nomeDeficienciaExport, setNomeDeficienciaExport] = useState<string | undefined>(undefined);
+    const [modalImportarAberto, setModalImportarAberto] = useState(false);
 
     async function prepararExportacao() {
         setGerandoRelatorio(true);
@@ -163,7 +165,23 @@ export default function ListagemAtleta(
     return <div className="container-listagem">
         <CabecalhoPagina
             titulo="Listagem de Atletas"
-            acao={pode('cadastro') ? { rotulo: 'Novo', para: '/cadastro/atletas' } : undefined}
+            acoes={[
+                ...(pode('cadastro')
+                    ? [{ rotulo: 'Novo', para: '/cadastro/atletas' }]
+                    : []),
+                ...(pode('admin')
+                    ? [{
+                        rotulo: 'Importar',
+                        aoClicar: () => setModalImportarAberto(true),
+                        icone: (
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M12 16V4m0 0 4 4m-4-4-4 4M4 20h16"
+                                    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                        ),
+                    }]
+                    : []),
+            ]}
         />
 
         <div className="painel-listagem">
@@ -236,6 +254,11 @@ export default function ListagemAtleta(
                 aplicado={aplicado}
                 nomeModalidade={nomeModalidadeExport}
                 nomeDeficiencia={nomeDeficienciaExport}
+            />
+
+            <ModalImportar
+                aberto={modalImportarAberto}
+                aoFechar={() => setModalImportarAberto(false)}
             />
         </div>
     </div>;

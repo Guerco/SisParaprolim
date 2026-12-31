@@ -77,6 +77,7 @@ export const rotas = {
         show: (id: string) => `/atletas/${id}`,
         update: (id: string) => `/atletas/${id}`,
         destroy: (id: number) => `/atletas/${id}`,
+        importar: "/atletas/importar",
     },
     tipoDeficiencia: {
         index: "/tipos-deficiencias",

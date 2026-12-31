@@ -130,4 +130,12 @@ async function del<T>(caminho: string): Promise<T> {
     });
 }
 
-export const http = { get, post, put, delete: del };
+async function postMultipart<T>(caminho: string, form: FormData): Promise<T> {
+    return enviar<T>(`${URL_BASE_API}${caminho}`, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: form,
+    });
+}
+
+export const http = { get, post, put, delete: del, postMultipart };
