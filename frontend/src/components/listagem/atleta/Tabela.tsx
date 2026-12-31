@@ -1,6 +1,7 @@
 import type AtletaListagem from "../../../types/entidades/atleta/AtletaListagem";
 import LinhaTabela from "./LinhaTabela";
 import BotaoExportar from "../BotaoExportar";
+import { usePode } from "../../../auth/usePode";
 
 interface TabelaProps {
     atletas: AtletaListagem[];
@@ -9,11 +10,13 @@ interface TabelaProps {
     gerandoRelatorio?: boolean;
 }
 
-const COLUNAS = 8;
-
 export default function Tabela(
     { atletas, carregando, aoExportar, gerandoRelatorio }: TabelaProps
 ) {
+    const pode = usePode();
+    const comAcoes = pode('cadastro');
+    const colunas = comAcoes ? 8 : 7;
+
     return (
         <div className="tabela-container">
             <table className={`tabela${carregando || atletas.length === 0 ? ' tabela--estado' : ''}`}>
@@ -26,19 +29,19 @@ export default function Tabela(
                         <th scope="col">Venc. Atestado</th>
                         <th scope="col">Sexo</th>
                         <th scope="col">Ativo</th>
-                        <th scope="col" className="coluna-acoes" aria-label="Ações" />
+                        {comAcoes && <th scope="col" className="coluna-acoes" aria-label="Ações" />}
                     </tr>
                 </thead>
                 <tbody>
                     {carregando ? (
                         <tr>
-                            <td colSpan={COLUNAS}>
+                            <td colSpan={colunas}>
                                 <p className="carregando" role="status">Carregando...</p>
                             </td>
                         </tr>
                     ) : atletas.length === 0 ? (
                         <tr>
-                            <td colSpan={COLUNAS}>
+                            <td colSpan={colunas}>
                                 <p className="vazio" role="status">Não há registros</p>
                             </td>
                         </tr>
@@ -47,12 +50,12 @@ export default function Tabela(
                     )}
                 </tbody>
             </table>
-            
+
             {/* O botão fica dentro do container da tabela, flutuando no canto inferior direito visível */}
             {!carregando && atletas.length > 0 && (
-                <BotaoExportar 
-                    aoClicar={aoExportar} 
-                    carregando={gerandoRelatorio} 
+                <BotaoExportar
+                    aoClicar={aoExportar}
+                    carregando={gerandoRelatorio}
                 />
             )}
         </div>

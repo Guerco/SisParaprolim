@@ -1,9 +1,10 @@
 import { PERFIS, primeiroNome } from '../../auth/perfis';
 import { sair } from '../../auth/sair';
+import { usePode } from '../../auth/usePode';
 import { useSessao } from '../../auth/useSessao';
 import LogoLink from './LogoLink';
 import MenuItem from './MenuItem';
-import { ITENS_MENU } from './itensMenu';
+import { filtrarMenu, ITENS_MENU } from './itensMenu';
 
 interface MenuLateralProps {
     aberto: boolean;
@@ -12,6 +13,8 @@ interface MenuLateralProps {
 
 export default function MenuLateral({ aberto, aoFechar }: MenuLateralProps) {
     const usuario = useSessao()?.usuario;
+    const pode = usePode();
+    const itens = filtrarMenu(ITENS_MENU, pode);
 
     return <aside
         id="menu-lateral"
@@ -69,7 +72,7 @@ export default function MenuLateral({ aberto, aoFechar }: MenuLateralProps) {
 
         <nav>
             <ul className="menu-itens">
-                {ITENS_MENU.map((item) => (
+                {itens.map((item) => (
                     <MenuItem key={item.descricao} item={item} aoNavegar={aoFechar} />
                 ))}
             </ul>

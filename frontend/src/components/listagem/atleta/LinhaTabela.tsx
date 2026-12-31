@@ -11,6 +11,8 @@ import {
 } from "../../../utils/formatadores";
 import BotaoExcluir from '../BotaoExcluir';
 import { excluirAtleta } from '../../../services/AtletaService';
+import { usePode } from '../../../auth/usePode';
+import Acesso from '../../../auth/acesso';
 
 const TITULO_VENCIMENTO = {
     vencido: "Atestado vencido",
@@ -29,7 +31,7 @@ export default function LinhaTabela({ atleta }: LinhaTabelaProps) {
         const link = linhaRef.current?.querySelector<HTMLAnchorElement>('a.botao-icone');
         link?.click();
     }
-    
+
     function formatarDados(atleta: AtletaListagem) {
         return {
             id: atleta.id,
@@ -48,12 +50,16 @@ export default function LinhaTabela({ atleta }: LinhaTabelaProps) {
     const atletaFormatado = formatarDados(atleta);
     const situacao = situacaoVencimento(atleta.data_vencimento_atestado);
 
+    const pode = usePode();
+    const podeAbrir = pode('cadastro');
+
+
     return (
         <tr
             ref={linhaRef}
             data-id={atletaFormatado.id}
-            title="Clique duas vezes para abrir"
-            onDoubleClick={abrirVisualizacao}
+            title={podeAbrir ? "Clique duas vezes para abrir" : undefined}
+            onDoubleClick={podeAbrir ? abrirVisualizacao : undefined}
         >
             <td><b>{atletaFormatado.num_cad}</b></td>
             <td>{atletaFormatado.nome}</td>
@@ -77,16 +83,20 @@ export default function LinhaTabela({ atleta }: LinhaTabelaProps) {
                     {atletaFormatado.esta_ativo}
                 </span>
             </td>
-            <td className="centro">
-                <div className="acoes-linha">
-                    <BotaoVisualizar para={`/cadastro/atletas/${atleta.id}`} />
-                    <BotaoExcluir
-                        id={atleta.id}
-                        excluir={excluirAtleta}
-                        chaveLista={["atletas"]}
-                    />
-                </div>
-            </td>
+            {podeAbrir && (
+                <td className="centro">
+                    <div className="acoes-linha">
+                        <BotaoVisualizar para={`/cadastro/atletas/${atleta.id}`} />
+                        <Acesso pode="admin">
+                            <BotaoExcluir
+                                id={atleta.id}
+                                excluir={excluirAtleta}
+                                     chaveLista={["atletas"]}
+                            />
+                        </Acesso>
+                    </div>
+                </td>
+            )}
         </tr>
     );
 }

@@ -3,6 +3,7 @@ import { excluirModalidade } from "../../../services/ModalidadeService";
 import type ModalidadeListagem from "../../../types/entidades/modalidade/ModalidadeListagem";
 import BotaoVisualizar from "../../cadastro/BotaoVisualizar";
 import BotaoExcluir from "../BotaoExcluir";
+import Acesso from "../../../auth/acesso";
 
 interface LinhaTabelaProps {
     modalidade: ModalidadeListagem;
@@ -12,7 +13,7 @@ export default function LinhaTabela(
     { modalidade }: LinhaTabelaProps
 ) {
     const linhaRef = useRef<HTMLTableRowElement>(null);
-        
+
     function abrirVisualizacao() {
         const link = linhaRef.current?.querySelector<HTMLAnchorElement>('a.botao-icone');
         link?.click();
@@ -29,11 +30,13 @@ export default function LinhaTabela(
         <td className="centro">
             <div className="acoes-linha">
                 <BotaoVisualizar para={`/cadastro/modalidades/${modalidade.id}`} />
-                <BotaoExcluir
-                    id={modalidade.id}
-                    excluir={excluirModalidade}
-                    chaveLista={["modalidades"]}
-                />
+                <Acesso pode="admin">
+                    <BotaoExcluir
+                        id={modalidade.id}
+                        excluir={excluirModalidade}
+                        chaveLista={["modalidades"]}
+                    />
+                </Acesso>
             </div>
         </td>
     </tr>;

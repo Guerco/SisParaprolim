@@ -1,5 +1,7 @@
 import { Navigate, Outlet, useLocation } from 'react-router';
 import { useSessao } from './useSessao';
+import type { Perfil } from './sessao';
+import { perfilAtinge } from './nivel';
 
 // Sem sessão: vai para /login, lembrando de onde veio.
 export function RotaProtegida() {
@@ -22,4 +24,9 @@ export function RotaPublica() {
         return <Navigate to={destino} replace />;
     }
     return <Outlet />;
+}
+
+export function RotaPermitida({ pode }: { pode: Perfil }) {
+    const perfil = useSessao()?.usuario.role;
+    return perfilAtinge(perfil, pode) ? <Outlet /> : <Navigate to="/" replace />;
 }
