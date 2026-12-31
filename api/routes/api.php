@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\AtletaController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CepController;
 use App\Http\Controllers\Api\DeficienciaController;
+use App\Http\Controllers\Api\EstatisticaController;
 use App\Http\Controllers\Api\ModalidadeController;
 use App\Http\Controllers\Api\TipoDeficienciaController;
 use App\Http\Controllers\Api\UserController;
@@ -16,6 +17,8 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::middleware('auth:sanctum')->group(function () {
     // Nível 1: Qualquer usuário logado acessa
     Route::post('/logout', [AuthController::class, 'logout']);
+
+    Route::get('estatisticas-gerais', [EstatisticaController::class, 'gerais']);
 
     Route::get('/user', function (Request $request) {
         return $request->user();

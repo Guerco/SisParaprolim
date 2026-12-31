@@ -21,7 +21,7 @@ class AuthController extends Controller
         }
 
         $user = User::where('user', $request->user)->firstOrFail();
-        $token = $user->createToken('api-token', ['*'], now()->addHours(8))->plainTextToken;
+        $token = $user->createToken('api-token', ['*'], now()->addHours(24))->plainTextToken;
 
         return response()->json([
             'message' => 'Login realizado com sucesso',
