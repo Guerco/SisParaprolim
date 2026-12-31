@@ -1,7 +1,7 @@
 import { usePDF } from '@react-pdf/renderer';
 import ListagemAtletaRel from './atleta/ListagemAtletaRel';
 import type AtletaListagem from '../../types/entidades/atleta/AtletaListagem';
-import type { ParamsAtletaIndex } from '../../api/rotas'; // Import necessário
+import type { ParamsAtletaIndex } from '../../api/rotas';
 import './ModalExportar.css';
 import { useState, useEffect } from 'react';
 import { exportarParaCsv } from '../../utils/exportarCsv';
@@ -12,7 +12,9 @@ interface ModalExportarProps {
     aoMudarTitulo: (valor: string) => void;
     aoFechar: () => void;
     dados: AtletaListagem[];
-    aplicado: ParamsAtletaIndex; // Nova prop
+    aplicado: ParamsAtletaIndex;
+    nomeModalidade?: string;
+    nomeDeficiencia?: string;
 }
 
 export default function ModalExportar({
@@ -21,11 +23,12 @@ export default function ModalExportar({
     aoMudarTitulo,
     aoFechar,
     dados,
-    aplicado // Recebendo
+    aplicado,
+    nomeModalidade,
+    nomeDeficiencia,
 }: ModalExportarProps) {
     if (!aberto) return null;
 
-    // Função que dispara o CSV
     function handleExportarCsv() {
         const agora = new Date();
         const dataFormatada = agora.toLocaleDateString('pt-BR').replace(/\//g, '-');
@@ -59,7 +62,6 @@ export default function ModalExportar({
                     </button>
 
                     <div style={{ display: 'flex', gap: '8px' }}>
-                        {/* Botão CSV */}
                         <button
                             className="botao botao-exportar-csv"
                             type="button"
@@ -73,8 +75,14 @@ export default function ModalExportar({
                             Exportar CSV
                         </button>
 
-                        {/* Botão PDF - Passando o aplicado */}
-                        <BotaoGerarPDF titulo={titulo} dados={dados} aoFechar={aoFechar} aplicado={aplicado} />
+                        <BotaoGerarPDF
+                            titulo={titulo}
+                            dados={dados}
+                            aoFechar={aoFechar}
+                            aplicado={aplicado}
+                            nomeModalidade={nomeModalidade}
+                            nomeDeficiencia={nomeDeficiencia}
+                        />
                     </div>
                 </div>
             </div>
@@ -82,8 +90,23 @@ export default function ModalExportar({
     );
 }
 
-// O componente interno também precisa receber e repassar o aplicado
-function BotaoGerarPDF({ titulo, dados, aoFechar, aplicado }: { titulo: string, dados: AtletaListagem[], aoFechar: () => void, aplicado: ParamsAtletaIndex }) {
+interface BotaoGerarPDFProps {
+    titulo: string;
+    dados: AtletaListagem[];
+    aoFechar: () => void;
+    aplicado: ParamsAtletaIndex;
+    nomeModalidade?: string;
+    nomeDeficiencia?: string;
+}
+
+function BotaoGerarPDF({
+    titulo,
+    dados,
+    aoFechar,
+    aplicado,
+    nomeModalidade,
+    nomeDeficiencia,
+}: BotaoGerarPDFProps) {
     const [instance, updateInstance] = usePDF();
     const [iniciado, setIniciado] = useState(false);
 
@@ -105,8 +128,15 @@ function BotaoGerarPDF({ titulo, dados, aoFechar, aplicado }: { titulo: string, 
 
     function handleClick() {
         setIniciado(true);
-        // Passando o aplicado para o documento de PDF
-        updateInstance(<ListagemAtletaRel titulo={titulo} atletas={dados} aplicado={aplicado} />);
+        updateInstance(
+            <ListagemAtletaRel
+                titulo={titulo}
+                atletas={dados}
+                aplicado={aplicado}
+                nomeModalidade={nomeModalidade}
+                nomeDeficiencia={nomeDeficiencia}
+            />
+        );
     }
 
     return (

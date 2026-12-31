@@ -131,12 +131,24 @@ export default function ListagemAtleta(
     const [dadosExportacao, setDadosExportacao] = useState<AtletaListagem[]>([]);
     const [gerandoRelatorio, setGerandoRelatorio] = useState(false);
     const [tituloRelatorio, setTituloRelatorio] = useState('Relatório de Atletas');
+    const [nomeModalidadeExport, setNomeModalidadeExport] = useState<string | undefined>(undefined);
+    const [nomeDeficienciaExport, setNomeDeficienciaExport] = useState<string | undefined>(undefined);
 
     async function prepararExportacao() {
         setGerandoRelatorio(true);
         try {
             const resposta = await listarTodosAtletas(aplicado);
             setDadosExportacao(resposta.data);
+
+            const nomeMod = opcoesModalidades?.find(
+                (o) => String(o.id) === String(aplicado.modalidade_id)
+            )?.rotulo;
+            const nomeDef = opcoesDeficiencias?.find(
+                (o) => String(o.id) === String(aplicado.deficiencia_id)
+            )?.rotulo;
+
+            setNomeModalidadeExport(nomeMod);
+            setNomeDeficienciaExport(nomeDef);
             setModalExportarAberto(true);
         } catch (error) {
             console.error("Erro ao buscar dados para exportação", error);
@@ -222,6 +234,8 @@ export default function ListagemAtleta(
                 aoFechar={() => setModalExportarAberto(false)}
                 dados={dadosExportacao}
                 aplicado={aplicado}
+                nomeModalidade={nomeModalidadeExport}
+                nomeDeficiencia={nomeDeficienciaExport}
             />
         </div>
     </div>;
