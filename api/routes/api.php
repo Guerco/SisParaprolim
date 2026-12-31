@@ -51,6 +51,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('deficiencias', DeficienciaController::class)->except(['create', 'edit', 'destroy']);
 
         // atletas (store/show/update; o index ficou no nível 2)
+        Route::post('atletas/importar', [AtletaController::class, 'importar']);
         Route::apiResource('atletas', AtletaController::class)->except(['index', 'create', 'edit', 'destroy']);
     });
 
