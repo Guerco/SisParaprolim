@@ -237,6 +237,8 @@ export default function ListagemAtleta(
                 carregando={carregando}
                 aoExportar={prepararExportacao}
                 gerandoRelatorio={gerandoRelatorio}
+                aoImportar={() => setModalImportarAberto(true)}
+                aplicado={aplicado}
             />
 
             <Paginacao

@@ -25,13 +25,13 @@ export default function ModalImportar({ aberto, aoFechar }: ModalImportarProps) 
             setResultado(res);
             queryClient.invalidateQueries({ queryKey: ["atletas"] });
         },
-        meta: { silencioso: true }, // o erro de rede/5xx já vira toast global; no modal só refaz a tela
+        meta: { silencioso: true },
     });
 
     if (!aberto) return null;
 
     function fechar() {
-        if (isPending) return; // trava durante o processamento
+        if (isPending) return;
         setArquivo(null);
         setResultado(null);
         setArrastando(false);
@@ -52,6 +52,34 @@ export default function ModalImportar({ aberto, aoFechar }: ModalImportarProps) 
 
     function importar() {
         if (arquivo) mutate(arquivo);
+    }
+
+    function exportarErros() {
+        if (!resultado || resultado.erros.length === 0) return;
+
+        const erros = resultado.erros;
+        const colunasDados = Object.keys(erros[0].dados ?? {});
+        const cabecalho = [...colunasDados, 'ERRO'];
+
+        const escapar = (v: unknown) => {
+            const s = String(v ?? '');
+            return /[";\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+        };
+
+        const linhas = erros.map((e) => {
+            const valores = colunasDados.map((c) => escapar(e.dados?.[c] ?? ''));
+            return [...valores, escapar(e.mensagem)].join(';');
+        });
+
+        const csv = [cabecalho.map(escapar).join(';'), ...linhas].join('\n');
+
+        const blob = new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'erros_importacao_atletas.csv';
+        link.click();
+        URL.revokeObjectURL(url);
     }
 
     const etapa = resultado ? 'resultado' : 'selecionar';
@@ -174,7 +202,18 @@ export default function ModalImportar({ aberto, aoFechar }: ModalImportarProps) 
                             </div>
                         )}
 
-                        <div className="modal-acoes">
+                        <div className="modal-acoes" style={{ justifyContent: 'space-between' }}>
+                            <div>
+                                {erros.length > 0 && (
+                                    <button
+                                        className="botao botao--secundario"
+                                        type="button"
+                                        onClick={exportarErros}
+                                    >
+                                        Exportar erros (CSV)
+                                    </button>
+                                )}
+                            </div>
                             <button className="botao botao--primario" type="button" onClick={fechar}>
                                 Concluir
                             </button>
