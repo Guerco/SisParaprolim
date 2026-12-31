@@ -55,8 +55,15 @@ class AtletaService
 
             $valor = $request->query($campo);
 
-            if ($valor === null) {
-                continue; // Ignora se não foi enviado
+            if ($valor === null || $valor === '') {
+                continue;
+            }
+
+            if ($config['tipo'] === 'relacao') {
+                $query->whereHas($config['relacao'], function ($q) use ($config, $valor) {
+                    $q->where($config['chave'], $valor);
+                });
+                continue;
             }
 
             if ($config['tipo'] === 'boolean') {

@@ -29,6 +29,11 @@ class AtletaListagemConfig
             'data_vencimento_atestado' => ['tipo' => 'data'],
             'esta_ativo' => ['tipo' => 'boolean', 'opcoes' => [true, false]],
             'sexo' => ['tipo' => 'enum', 'opcoes' => ['M', 'F']],
+            'modalidade_id' => [
+                'tipo' => 'relacao',
+                'relacao' => 'modalidades',
+                'chave' => 'modalidades.id',
+            ],
         ];
     }
 
