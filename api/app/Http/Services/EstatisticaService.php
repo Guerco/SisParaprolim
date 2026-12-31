@@ -19,12 +19,13 @@ class EstatisticaService
 
         $modalidades = DB::table('atletas_modalidades')
             ->join('modalidades', 'modalidades.id', '=', 'atletas_modalidades.modalidade_id')
-            ->select('modalidades.nome as modalidade', DB::raw('count(*) as total_atletas'))
+            ->select('modalidades.id', 'modalidades.nome as modalidade', DB::raw('count(*) as total_atletas'))
             ->groupBy('modalidades.id', 'modalidades.nome')
             ->orderByDesc('total_atletas')
             ->limit(3)
             ->get()
             ->map(fn ($m) => [
+                'id' => $m->id,
                 'modalidade' => $m->modalidade,
                 'total_atletas' => (int) $m->total_atletas,
             ])
