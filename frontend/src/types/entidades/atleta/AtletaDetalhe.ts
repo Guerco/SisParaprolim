@@ -6,6 +6,7 @@ export default interface AtletaDetalhe {
         data_nascimento: string | null;
         uf_nascimento: string | null;
         sexo: 'M' | 'F';
+        tipo_sanguineo: string | null;
         estado_civil: string | null;
         data_admissao: string;
         telefone_1: string | null;

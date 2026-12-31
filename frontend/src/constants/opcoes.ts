@@ -22,3 +22,14 @@ export const SIM_NAO: Opcao[] = [
     { id: 'true', rotulo: 'Sim' },
     { id: 'false', rotulo: 'Não' },
 ];
+
+export const TIPOS_SANGUINEOS: Opcao[] = [
+    { id: 'A+', rotulo: 'A+' },
+    { id: 'A-', rotulo: 'A-' },
+    { id: 'B+', rotulo: 'B+' },
+    { id: 'B-', rotulo: 'B-' },
+    { id: 'AB+', rotulo: 'AB+' },
+    { id: 'AB-', rotulo: 'AB-' },
+    { id: 'O+', rotulo: 'O+' },
+    { id: 'O-', rotulo: 'O-' },
+];

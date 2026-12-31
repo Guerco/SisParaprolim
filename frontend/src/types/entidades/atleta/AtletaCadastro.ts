@@ -5,6 +5,7 @@ export default interface AtletaCadastro {
     data_nascimento: Txt;
     uf_nascimento: Txt;
     sexo: 'M' | 'F';
+    tipo_sanguineo: Txt;
     estado_civil: Txt;
     data_admissao: string;
     telefone_1: Txt;

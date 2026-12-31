@@ -18,7 +18,7 @@ import {
     buscarAtleta,
     criarAtleta,
 } from '../../services/AtletaService';
-import { ESTADOS_CIVIS, SEXOS, SIM_NAO, UFS } from '../../constants/opcoes';
+import { ESTADOS_CIVIS, SEXOS, SIM_NAO, TIPOS_SANGUINEOS, UFS } from '../../constants/opcoes';
 import {
     mascaraCep, mascaraCpf, mascaraNis, mascaraTelefone, soDigitos,
 } from '../../utils/mascaras';
@@ -27,7 +27,7 @@ import type AtletaCadastro from '../../types/entidades/atleta/AtletaCadastro';
 import type AtletaDetalhe from '../../types/entidades/atleta/AtletaDetalhe';
 
 const FORM_INICIAL = {
-    nome: '', sexo: '', data_nascimento: '', uf_nascimento: '', estado_civil: '',
+    nome: '', sexo: '', tipo_sanguineo: '', data_nascimento: '', uf_nascimento: '', estado_civil: '',
     nome_mae: '', nome_pai: '', cuidados_especiais: '',
     telefone_1: '', telefone_2: '', email: '',
     cpf: '', nis: '', org_expedidor_documento: '', uf_registro_documento: '',
@@ -63,6 +63,7 @@ function doDetalheParaForm(d: AtletaDetalhe['data']): Form {
     return {
         nome: d.nome,
         sexo: d.sexo,
+        tipo_sanguineo: d.tipo_sanguineo ?? '',
         data_nascimento: d.data_nascimento ?? '',
         uf_nascimento: d.uf_nascimento ?? '',
         estado_civil: d.estado_civil ?? '',
@@ -202,6 +203,7 @@ function Formulario({ id, inicial }: FormularioProps) {
             data_nascimento: t(form.data_nascimento),
             uf_nascimento: t(form.uf_nascimento),
             sexo: form.sexo as 'M' | 'F',
+            tipo_sanguineo: t(form.tipo_sanguineo),
             estado_civil: t(form.estado_civil),
             data_admissao: form.data_admissao,
             telefone_1: d(form.telefone_1),
@@ -267,6 +269,7 @@ function Formulario({ id, inicial }: FormularioProps) {
             <CadastroSecao titulo="Dados pessoais">
                 <CampoTexto {...campo('nome')} rotulo="Nome" obrigatorio maxLength={200} className="campo-duplo" />
                 <CampoSelect {...campo('sexo')} rotulo="Sexo" obrigatorio opcoes={SEXOS} />
+                <CampoSelect {...campo('tipo_sanguineo')} rotulo="Tipo sanguíneo" opcoes={TIPOS_SANGUINEOS} />
                 <CampoTexto {...campo('data_nascimento')} obrigatorio rotulo="Data de nascimento" tipo="date" />
                 <CampoCombo {...campo('uf_nascimento')} obrigatorio rotulo="UF de nascimento" opcoes={UFS} />
                 <CampoSelect {...campo('estado_civil')} rotulo="Estado civil" opcoes={ESTADOS_CIVIS} />
