@@ -34,6 +34,11 @@ class AtletaListagemConfig
                 'relacao' => 'modalidades',
                 'chave' => 'modalidades.id',
             ],
+            'deficiencia_id' => [
+                'tipo' => 'relacao',
+                'relacao' => 'deficiencias',
+                'chave' => 'deficiencias.id',
+            ],
         ];
     }
 
