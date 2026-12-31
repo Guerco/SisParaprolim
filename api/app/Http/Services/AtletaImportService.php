@@ -45,9 +45,17 @@ class AtletaImportService
     ];
 
     private const CAMPOS_NAO_TEXTO = [
-        'cpf', 'nis', 'cpf_responsavel', 'telefone_1', 'telefone_2', 'endereco_cep',
-        'data_nascimento', 'data_admissao', 'data_expedicao_documento',
-        'data_vencimento_atestado', 'validade_termo_imagem',
+        'cpf',
+        'nis',
+        'cpf_responsavel',
+        'telefone_1',
+        'telefone_2',
+        'endereco_cep',
+        'data_nascimento',
+        'data_admissao',
+        'data_expedicao_documento',
+        'data_vencimento_atestado',
+        'validade_termo_imagem',
     ];
 
     public function importar(UploadedFile $arquivo): array
@@ -102,6 +110,7 @@ class AtletaImportService
                 $erros[] = [
                     'linha' => $linhaNumero,
                     'mensagem' => implode(' ', collect($e->errors())->flatten()->all()),
+                    'dados' => $dados,
                 ];
             } catch (\Throwable $e) {
                 $msg = $e->getMessage();
@@ -111,6 +120,7 @@ class AtletaImportService
                 $erros[] = [
                     'linha' => $linhaNumero,
                     'mensagem' => $msg,
+                    'dados' => $dados,
                 ];
             }
         }
@@ -191,7 +201,8 @@ class AtletaImportService
 
     private function textoMaiusculo(?string $valor): ?string
     {
-        if ($valor === null) return null;
+        if ($valor === null)
+            return null;
         return mb_strtoupper(trim($valor), 'UTF-8');
     }
 
@@ -263,7 +274,8 @@ class AtletaImportService
 
         foreach (['MODALIDADE_DESCRICAO_1', 'MODALIDADE_DESCRICAO_2'] as $coluna) {
             $nome = $this->textoMaiusculo($this->limparTexto($dadosCsv[$coluna] ?? ''));
-            if (!$nome) continue;
+            if (!$nome)
+                continue;
 
             $modalidade = Modalidade::firstOrCreate(['nome' => $nome]);
 
