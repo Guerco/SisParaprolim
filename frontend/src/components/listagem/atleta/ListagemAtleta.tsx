@@ -14,6 +14,7 @@ import ModalExportar from '../ModalExportar';
 import { listarTodosAtletas } from '../../../services/AtletaService';
 import CabecalhoPagina from '../../layout/CabecalhoPagina';
 import { usePode } from '../../../auth/usePode';
+import { useModalidades } from '../../../hooks/UseModalidades';
 
 const PLACEHOLDER_BUSCA = "Buscar por Nome, CPF ou Número Cadastro";
 const OPCOES_ORDENACAO = [
@@ -42,6 +43,8 @@ export default function ListagemAtleta(
     function alternarFiltros() {
         setFiltrosAbertos((aberto) => !aberto);
     }
+
+    const { data: opcoesModalidades, isLoading: carregandoModalidades } = useModalidades();
 
     type CampoOrdenacao = NonNullable<ParamsAtletaIndex["ordenar_por"]>;
 
@@ -82,6 +85,9 @@ export default function ListagemAtleta(
     const [esbocoExpirado, setEsbocoExpirado] = useState(
         aplicado.data_vencimento_atestado_menor_que !== undefined
     );
+    const [esbocoModalidade, setEsbocoModalidade] = useState(
+        aplicado.modalidade_id === undefined ? '' : String(aplicado.modalidade_id)
+    );
 
     function aplicarFiltros() {
         aoAplicar({
@@ -92,6 +98,7 @@ export default function ListagemAtleta(
             sexo: (esbocoSexo || undefined) as ParamsAtletaIndex['sexo'],
             data_vencimento_atestado_menor_que: esbocoExpirado ? 'data_atual' : undefined,
             data_vencimento_atestado_inclusive: esbocoExpirado ? true : undefined,
+            modalidade_id: esbocoModalidade ? Number(esbocoModalidade) : undefined,
             page: 1,
         });
         setFiltrosAbertos(false);
@@ -101,6 +108,7 @@ export default function ListagemAtleta(
         setEsbocoAtivo('');
         setEsbocoSexo('');
         setEsbocoExpirado(false);
+        setEsbocoModalidade('');
     }
 
     function aoMudarPagina(pagina: number) {
@@ -173,6 +181,10 @@ export default function ListagemAtleta(
                     aoMudarSexo={setEsbocoSexo}
                     valorExpirado={esbocoExpirado}
                     aoMudarExpirado={setEsbocoExpirado}
+                    valorModalidade={esbocoModalidade}
+                    aoMudarModalidade={setEsbocoModalidade}
+                    opcoesModalidades={opcoesModalidades}
+                    carregandoModalidades={carregandoModalidades}
                     aoAplicar={aplicarFiltros}
                     aoLimpar={limparFiltros}
                 />

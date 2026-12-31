@@ -24,6 +24,11 @@ function paramsDaUrl(searchParams: URLSearchParams): ParamsAtletaIndex {
         params.data_vencimento_atestado_inclusive = true;
     }
 
+    const modalidade = searchParams.get("modalidade_id");
+    if (modalidade && !Number.isNaN(Number(modalidade))) {
+        params.modalidade_id = Number(modalidade);
+    }
+
     return params;
 }
 

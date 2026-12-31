@@ -1,5 +1,6 @@
 import BotaoLimparFiltros from "../BotaoLimparFiltros";
 import BotaoAplicarFiltros from "../BotaoAplicarFiltros";
+import type Opcao from "../../../types/Opcao";
 
 interface FiltrosProps {
     aberto: boolean;
@@ -9,6 +10,10 @@ interface FiltrosProps {
     aoMudarSexo: (v: string) => void;
     valorExpirado: boolean;
     aoMudarExpirado: (v: boolean) => void;
+    valorModalidade: string;
+    aoMudarModalidade: (v: string) => void;
+    opcoesModalidades?: Opcao[];
+    carregandoModalidades?: boolean;
     aoAplicar: () => void;
     aoLimpar: () => void;
 }
@@ -22,6 +27,10 @@ export default function Filtros(
         aoMudarSexo,
         valorExpirado,
         aoMudarExpirado,
+        valorModalidade,
+        aoMudarModalidade,
+        opcoesModalidades = [],
+        carregandoModalidades = false,
         aoAplicar,
         aoLimpar
     }: FiltrosProps
@@ -54,6 +63,23 @@ export default function Filtros(
                 <option value="">—</option>
                 <option value="F">Feminino</option>
                 <option value="M">Masculino</option>
+            </select>
+        </div>
+
+        <div className="filtro">
+            <label className="rotulo" htmlFor="filtro-modalidade">Modalidade</label>
+            <select
+                className="campo"
+                id="filtro-modalidade"
+                name="modalidade_id"
+                value={valorModalidade}
+                disabled={carregandoModalidades}
+                onChange={(e) => aoMudarModalidade(e.target.value)}
+            >
+                <option value="">{carregandoModalidades ? 'Carregando...' : '—'}</option>
+                {opcoesModalidades.map((o) => (
+                    <option key={o.id} value={o.id}>{o.rotulo}</option>
+                ))}
             </select>
         </div>
 
