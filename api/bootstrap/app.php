@@ -15,14 +15,36 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__ . '/../routes/console.php',
         health: '/up',
     )
-    ->withMiddleware(function (Middleware $middleware) {
-        $middleware->api(prepend: [
-            \App\Http\Middleware\ForceJsonResponse::class,
-        ]);
-    })
+    ->withMiddleware(
+        function (Middleware $middleware) {
+            $middleware->alias([
+                'role' => \App\Http\Middleware\CheckRole::class,
+            ]);
+        }
+    )
+    ->withMiddleware(
+        function (Middleware $middleware) {
+            $middleware->api(prepend: [
+                \App\Http\Middleware\ForceJsonResponse::class,
+            ]);
+        }
+    )
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(function ($request, $e) {
             return $request->is('api/*') || $request->expectsJson();
+        });
+
+        $exceptions->render(function (\Illuminate\Auth\AuthenticationException $e, $request) {
+            if (!$request->is('api/*')) {
+                return null;
+            }
+
+            return response()->json(
+                ['message' => 'Não autenticado.'],
+                401,
+                [],
+                JSON_PRETTY_PRINT
+            );
         });
 
         $exceptions->render(function (NotFoundHttpException $e, $request) {
@@ -70,8 +92,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
             if ($e->getPrevious() instanceof \PDOException) {
                 $pdoCode = $e->getPrevious()->getCode();
-                
-                // Erros de conexão genéricos
+
                 if (in_array($pdoCode, ['08006', '08001']) || str_contains($e->getMessage(), '2002')) {
                     return response()->json(['message' => 'Não foi possível conectar ao banco de dados.'], 503);
                 }

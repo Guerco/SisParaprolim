@@ -26,12 +26,8 @@ class DatabaseSeeder extends Seeder
             DeficienciaSeeder::class,
             ModalidadeSeeder::class,
             CepSeeder::class,
+            UserSeeder::class,
+            AtletaSeeder::class,
         ]);
-
-        if (env('DADOS_FICTICIOS', false)) {
-            $this->call([
-                AtletaSeeder::class,
-            ]);
-        }
     }
 }
