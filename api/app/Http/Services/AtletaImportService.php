@@ -13,10 +13,6 @@ use Illuminate\Validation\ValidationException;
 
 class AtletaImportService
 {
-    /**
-     * Mapeamento coluna do CSV -> campo do banco.
-     * (O cabeçalho do CSV é lido em maiúsculo; as chaves aqui também.)
-     */
     private const MAPA_COLUNAS = [
         'ATLETA_NOME' => 'nome',
         'ATLETA_CPF' => 'cpf',
@@ -48,19 +44,12 @@ class AtletaImportService
         'ATLETA_CUIDADOS_ESPECIAIS' => 'cuidados_especiais',
     ];
 
-    /**
-     * Campos que NÃO passam por uppercase/trim de texto
-     * (datas e números já têm tratamento próprio).
-     */
     private const CAMPOS_NAO_TEXTO = [
         'cpf', 'nis', 'cpf_responsavel', 'telefone_1', 'telefone_2', 'endereco_cep',
         'data_nascimento', 'data_admissao', 'data_expedicao_documento',
         'data_vencimento_atestado', 'validade_termo_imagem',
     ];
 
-    /**
-     * Processa o CSV e devolve ['importados' => N, 'erros' => [ { linha, mensagem } ]].
-     */
     public function importar(UploadedFile $arquivo): array
     {
         $caminho = $arquivo->getRealPath();
@@ -76,7 +65,6 @@ class AtletaImportService
             return ['importados' => 0, 'erros' => [['linha' => 0, 'mensagem' => 'Cabeçalho do CSV não encontrado.']]];
         }
 
-        // Normaliza cabeçalho (tira BOM e força maiúsculo)
         $cabecalho = array_map(
             fn($c) => strtoupper(trim(preg_replace('/^\xEF\xBB\xBF/', '', (string) $c))),
             $cabecalho
@@ -116,25 +104,22 @@ class AtletaImportService
                     'mensagem' => implode(' ', collect($e->errors())->flatten()->all()),
                 ];
             } catch (\Throwable $e) {
+                $msg = $e->getMessage();
+                if (str_contains($msg, 'Data too long') || str_contains($msg, '22001')) {
+                    $msg = 'Um dos valores excede o tamanho máximo permitido.';
+                }
                 $erros[] = [
                     'linha' => $linhaNumero,
-                    'mensagem' => $e->getMessage(),
+                    'mensagem' => $msg,
                 ];
             }
         }
 
         fclose($handle);
 
-        return [
-            'importados' => $importados,
-            'erros' => array_slice($erros, 0, 50),
-            'erros_total' => count($erros),
-        ];
+        return ['importados' => $importados, 'erros' => $erros];
     }
 
-    /**
-     * Importa uma linha dentro de transação própria.
-     */
     private function importarLinha(array $dadosCsv): void
     {
         DB::transaction(function () use ($dadosCsv) {
@@ -164,9 +149,6 @@ class AtletaImportService
         });
     }
 
-    /**
-     * Extrai do CSV só as colunas mapeadas, limpando valores.
-     */
     private function extrairDadosAtleta(array $dadosCsv): array
     {
         $dados = [];
@@ -178,19 +160,16 @@ class AtletaImportService
 
             $valor = $this->limparTexto($valor);
 
-            // Documentos/telefones/CEP: só dígitos
             if (in_array($campoBanco, ['cpf', 'nis', 'cpf_responsavel', 'telefone_1', 'telefone_2', 'endereco_cep'], true)) {
                 $valor = $valor !== null ? preg_replace('/\D/', '', $valor) : null;
                 if ($valor === '')
                     $valor = null;
             }
 
-            // Datas: aceita YYYY-MM-DD ou dd/mm/aaaa; devolve YYYY-MM-DD
             if (in_array($campoBanco, ['data_nascimento', 'data_admissao', 'data_expedicao_documento', 'data_vencimento_atestado', 'validade_termo_imagem'], true) && $valor) {
                 $valor = $this->normalizarData($valor);
             }
 
-            // Todo campo de texto -> maiúsculo + trim + colapso de espaços
             if (!in_array($campoBanco, self::CAMPOS_NAO_TEXTO, true) && $valor !== null) {
                 $valor = $this->textoMaiusculo($valor);
             }
@@ -201,31 +180,21 @@ class AtletaImportService
         return $dados;
     }
 
-    /**
-     * Limpa um valor bruto: trim, colapso de espaços, 'NI'/vazio -> null.
-     */
     private function limparTexto($valor): ?string
     {
         $valor = trim((string) $valor);
         if ($valor === '' || strtoupper($valor) === 'NI') {
             return null;
         }
-        // colapsa múltiplos espaços em um
         return preg_replace('/\s+/', ' ', $valor);
     }
 
-    /**
-     * Força maiúsculo (para comparação/salvamento sem case sensitivity).
-     */
     private function textoMaiusculo(?string $valor): ?string
     {
         if ($valor === null) return null;
         return mb_strtoupper(trim($valor), 'UTF-8');
     }
 
-    /**
-     * Normaliza data em vários formatos para YYYY-MM-DD.
-     */
     private function normalizarData(?string $valor): ?string
     {
         $valor = trim((string) $valor);
@@ -245,9 +214,6 @@ class AtletaImportService
         }
     }
 
-    /**
-     * Regras de validação por linha (reaproveita o core do StoreAtletaRequest).
-     */
     private function regrasAtleta(): array
     {
         return [
@@ -270,12 +236,8 @@ class AtletaImportService
         ];
     }
 
-    /**
-     * Resolve e associa deficiências/modalidades ao atleta.
-     */
     private function resolverVinculos(Atleta $atleta, array $dadosCsv): void
     {
-        // Tipo de deficiência — normaliza antes de comparar
         $tipo = $this->textoMaiusculo($this->limparTexto($dadosCsv['TIPO_DEFICIENCIA_TIPO'] ?? ''));
         $cid = $this->textoMaiusculo($this->limparTexto($dadosCsv['DEFICIENCIA_CID_10'] ?? ''));
         $descDef = $this->textoMaiusculo($this->limparTexto($dadosCsv['DEFICIENCIA_DESCRICAO'] ?? ''));
@@ -299,7 +261,6 @@ class AtletaImportService
             ]);
         }
 
-        // Modalidades (1 e 2) — normaliza nome antes do firstOrCreate
         foreach (['MODALIDADE_DESCRICAO_1', 'MODALIDADE_DESCRICAO_2'] as $coluna) {
             $nome = $this->textoMaiusculo($this->limparTexto($dadosCsv[$coluna] ?? ''));
             if (!$nome) continue;

@@ -96,6 +96,15 @@ return Application::configure(basePath: dirname(__DIR__))
                 if (in_array($pdoCode, ['08006', '08001']) || str_contains($e->getMessage(), '2002')) {
                     return response()->json(['message' => 'Não foi possível conectar ao banco de dados.'], 503);
                 }
+
+                if ($pdoCode === '22001' || str_contains($e->getMessage(), 'Data too long')) {
+                    return response()->json(
+                        ['message' => 'Um dos valores enviados excede o tamanho máximo permitido.'],
+                        422,
+                        [],
+                        JSON_PRETTY_PRINT
+                    );
+                }
             }
 
             if ($e->getCode() === '23000') {
