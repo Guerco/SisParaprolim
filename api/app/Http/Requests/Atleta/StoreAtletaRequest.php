@@ -19,6 +19,7 @@ class StoreAtletaRequest extends FormRequest
         return [
             'cpf' => 'CPF',
             'cpf_responsavel' => 'CPF do responsável',
+            'tipo_sanguineo' => 'tipo sanguíneo',
         ];
     }
 
@@ -73,6 +74,7 @@ class StoreAtletaRequest extends FormRequest
         // Campos que precisam de strtoupper + trim
         $camposMaiusculos = [
             'sexo',
+            'tipo_sanguineo',
             'uf_nascimento',
             'uf_registro_documento',
             'endereco_uf',
@@ -96,6 +98,7 @@ class StoreAtletaRequest extends FormRequest
             'data_nascimento' => ['required', 'date', 'date_format:Y-m-d', 'before:today'],
             'uf_nascimento' => ['required', 'string', 'size:2'],
             'sexo' => ['required', Rule::in(['M', 'F'])],
+            'tipo_sanguineo' => ['nullable', Rule::in(['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'])],
             'estado_civil' => ['nullable', 'string', 'size:1'],
             'data_admissao' => ['nullable', 'date', 'date_format:Y-m-d'],
 
@@ -162,6 +165,8 @@ class StoreAtletaRequest extends FormRequest
 
             'sexo.required' => 'O sexo não foi informado.',
             'sexo.in' => 'O sexo deve ser M ou F.',
+
+            'tipo_sanguineo.in' => 'O tipo sanguíneo deve ser A+, A-, B+, B-, AB+, AB-, O+ ou O-.',
 
             'estado_civil.string' => 'O estado civil deve ser uma string válida.',
             'estado_civil.size' => 'O estado civil deve possuir exatamente 1 caractere.',

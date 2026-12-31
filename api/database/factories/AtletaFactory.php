@@ -22,6 +22,7 @@ class AtletaFactory extends Factory
             'data_nascimento' => $this->faker->dateTimeBetween('-60 years', '-10 years')->format('Y-m-d'),
             'uf_nascimento' => $this->faker->stateAbbr(),
             'sexo' => $this->faker->randomElement(['M', 'F']),
+            'tipo_sanguineo' => $this->faker->optional(0.85)->randomElement(['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']),
             'estado_civil' => $this->faker->randomElement(['S', 'C', 'D', 'V', 'O']),
             'data_admissao' => $this->faker->dateTimeBetween('-5 years', 'now')->format('Y-m-d'),
             'telefone_1' => $this->faker->numerify('###########'),

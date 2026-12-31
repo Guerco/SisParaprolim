@@ -14,6 +14,15 @@ class UpdateAtletaRequest extends FormRequest
         return true;
     }
 
+    public function attributes(): array
+    {
+        return [
+            'cpf' => 'CPF',
+            'cpf_responsavel' => 'CPF do responsável',
+            'tipo_sanguineo' => 'tipo sanguíneo',
+        ];
+    }
+
     protected function prepareForValidation(): void
     {
         $dados = [];
@@ -53,7 +62,15 @@ class UpdateAtletaRequest extends FormRequest
             }
         }
 
-        $camposMaiusculos = ['sexo', 'uf_nascimento', 'uf_registro_documento', 'endereco_uf', 'estado_civil', 'motivo_inatividade'];
+        $camposMaiusculos = [
+            'sexo',
+            'tipo_sanguineo',
+            'uf_nascimento',
+            'uf_registro_documento',
+            'endereco_uf',
+            'estado_civil',
+            'motivo_inatividade',
+        ];
 
         foreach ($camposMaiusculos as $campo) {
             if ($this->has($campo) && $this->$campo !== null) {
@@ -73,6 +90,7 @@ class UpdateAtletaRequest extends FormRequest
             'data_nascimento' => ['sometimes', 'required', 'date', 'date_format:Y-m-d', 'before:today'],
             'uf_nascimento' => ['sometimes', 'required', 'string', 'size:2'],
             'sexo' => ['sometimes', 'required', Rule::in(['M', 'F'])],
+            'tipo_sanguineo' => ['sometimes', 'nullable', Rule::in(['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'])],
             'estado_civil' => ['nullable', 'string', 'size:1'],
             'data_admissao' => ['sometimes', 'nullable', 'date', 'date_format:Y-m-d'],
 
@@ -139,6 +157,8 @@ class UpdateAtletaRequest extends FormRequest
 
             'sexo.required' => 'O sexo não foi informado.',
             'sexo.in' => 'O sexo deve ser M ou F.',
+
+            'tipo_sanguineo.in' => 'O tipo sanguíneo deve ser A+, A-, B+, B-, AB+, AB-, O+ ou O-.',
 
             'estado_civil.string' => 'O estado civil deve ser uma string válida.',
             'estado_civil.size' => 'O estado civil deve possuir exatamente 1 caractere.',

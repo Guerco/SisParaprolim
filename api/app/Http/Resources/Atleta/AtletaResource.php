@@ -20,6 +20,7 @@ class AtletaResource extends JsonResource
             'data_nascimento' => $this->data_nascimento?->format('Y-m-d'),
             'uf_nascimento' => $this->uf_nascimento,
             'sexo' => $this->sexo,
+            'tipo_sanguineo' => $this->tipo_sanguineo,
             'estado_civil' => $this->estado_civil,
             'data_admissao' => $this->data_admissao?->format('Y-m-d'),
             'telefone_1' => $this->telefone_1,
