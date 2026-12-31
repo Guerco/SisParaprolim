@@ -98,4 +98,7 @@ export const rotas = {
         login: "/login",
         logout: "/logout",
     },
+    estatistica: {
+        gerais: "/estatisticas-gerais",
+    },
 } as const;

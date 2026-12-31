@@ -1,0 +1,121 @@
+.imagem-fora {
+    position: fixed;
+    top: 0;
+    left: -10000px;
+    pointer-events: none;
+}
+
+.imagem-visao {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    width: 1080px;
+    padding: 48px 56px 56px;
+    background-color: #263b53;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.imagem-logo {
+    display: block;
+    align-self: flex-start;
+    width: auto;
+    height: 150px;
+}
+
+.imagem-cartao {
+    padding: 40px;
+    background-color: #ffffff;
+    border-radius: 24px;
+}
+
+/* DATA em destaque ---------------------------------------------------- */
+.imagem-data {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 36px;
+    padding: 22px 30px;
+    background-color: #eef4fb;
+    border-left: 8px solid #4d8ac5;
+    border-radius: 14px;
+}
+
+.imagem-data-rotulo {
+    color: #607080;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.imagem-data-semana {
+    color: #4d8ac5;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.imagem-data-completa {
+    color: #263b53;
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+/* CONTEÚDO ------------------------------------------------------------ */
+.imagem-titulo {
+    margin: 0 0 18px;
+    color: #263b53;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.imagem-subtitulo {
+    margin: 36px 0 16px;
+    color: #263b53;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.imagem-topo {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    grid-template-rows: 120px 120px;
+    gap: 16px;
+}
+
+.imagem-total {
+    grid-row: span 2;
+}
+
+.imagem-expirado {
+    height: 110px;
+    margin-top: 16px;
+}
+
+.imagem-modalidades {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.imagem-modalidades .indicador {
+    height: 130px;
+}
+
+/* Tamanhos fixos (os da tela usam vh) --------------------------------- */
+.imagem-visao .indicador {
+    padding: 20px 28px;
+    border-radius: 14px;
+}
+
+.imagem-visao .indicador .indicador-rotulo {
+    font-size: 21px;
+}
+
+.imagem-visao .indicador .indicador-valor {
+    font-size: 44px;
+}
+
+.imagem-visao .indicador--grande .indicador-valor {
+    font-size: 100px;
+}
