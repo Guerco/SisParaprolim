@@ -32,10 +32,14 @@ export default function ModalImportar({ aberto, aoFechar }: ModalImportarProps) 
 
     function fechar() {
         if (isPending) return;
+        const importou = resultado !== null;
         setArquivo(null);
         setResultado(null);
         setArrastando(false);
         aoFechar();
+        if (importou) {
+            window.location.reload();
+        }
     }
 
     function escolher(e: React.ChangeEvent<HTMLInputElement>) {

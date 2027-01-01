@@ -6,6 +6,19 @@ interface OpcaoOrdenacao {
 
 export type Direcao = 'asc' | 'desc';
 
+const IconeBusca = () => (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="2.4" />
+        <path d="M16 16l4.5 4.5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+    </svg>
+);
+
+const IconeDirecao = () => (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+);
+
 interface GrupoBuscaProps {
     placeholderBusca: string;
     valorBusca: string;
@@ -31,7 +44,9 @@ const GrupoBusca = (
             type="submit"
             title="Buscar"
             aria-label="Buscar"
-        >🔍</button>
+        >
+            <IconeBusca />
+        </button>
     </div>
 );
 
@@ -53,7 +68,7 @@ const GrupoOrdenacao = (
     }: GrupoOrdenacaoProps
 ) => (
     <div className="ordenacao">
-        <label htmlFor="ordenar"> 
+        <label htmlFor="ordenar">
             Ordenar por:
         </label>
         <div className="grupo-unido">
@@ -74,7 +89,7 @@ const GrupoOrdenacao = (
                 data-direcao={direcao}
                 onClick={aoAlternarDirecao}
             >
-                {direcao === 'asc' ? '↑' : '↓'}
+                <IconeDirecao />
             </button>
         </div>
     </div>

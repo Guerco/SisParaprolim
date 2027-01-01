@@ -2,14 +2,14 @@ import './Home.css';
 import CartaoUsuario from './CartaoUsuario';
 import BotaoAtletas from './BotaoAtletas';
 import VisaoGeral from './VisaoGeral';
-import { useEstatisticasGerais } from '../../hooks/UseEstatisticasGerais';
+import { useEstatisticasGerais } from '../../hooks/useEstatisticasGerais';
 
 export default function Home() {
     const { data, isLoading } = useEstatisticasGerais();
 
     return <div className="home">
         <section className="home-esquerda">
-            <h1 className="home-titulo">Gestão de Atletas: Paraprolim</h1>
+            <h1 className="home-titulo">Gestão de Atletas Paraprolim</h1>
 
             <CartaoUsuario />
 

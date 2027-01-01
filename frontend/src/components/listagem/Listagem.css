@@ -369,6 +369,17 @@
     color: var(--texto-realce);
 }
 
+.busca .botao svg,
+.botao-direcao svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.2s ease;
+}
+
+.botao-direcao[data-direcao="desc"] svg {
+    transform: rotate(180deg);
+}
+
 /* 5. PAGINAÇÃO ============================================================= */
 
 .paginacao {
